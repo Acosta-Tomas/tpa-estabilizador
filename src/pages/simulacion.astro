@@ -1,41 +1,106 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ControlDiagram from '../components/ControlDiagram.astro';
+import ResponseChart from '../components/ResponseChart.astro';
+import ActionsChart from '../components/ActionsChart.astro';
+import { SCENARIOS } from '../simulation/model.js';
+import { getHeadings } from '../content/tp.md';
+import { Content as ModelContent } from '../content/modelo-simulacion.md';
 
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const actions = [
+  { key: 'p', letter: 'P', name: 'proporcional' },
+  { key: 'i', letter: 'I', name: 'integral' },
+  { key: 'd', letter: 'D', name: 'derivativa' },
+];
+const documentUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const modelHeading = getHeadings().find(heading => heading.text.includes('4.6. Ley de control'));
+const modelUrl = `${documentUrl}${modelHeading ? `#${modelHeading.slug}` : ''}`;
+const modelDownloadUrl = `${documentUrl}modelo-simulacion.md`;
 ---
 
-<BaseLayout title="Simulación" active="simulacion">
-  <header class="mb-8 max-w-3xl">
-    <p class="mb-3 text-sm font-semibold tracking-wide text-blue-700">SIMULACIÓN DEL SISTEMA</p>
-    <h1 class="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">Del error a la corrección</h1>
-    <p class="mt-4 text-lg leading-8 text-slate-600">Un espacio para observar cómo la referencia, las perturbaciones y las acciones del controlador intervienen en la tensión de salida.</p>
-  </header>
+<BaseLayout title="Simulación" active="simulacion" compact>
+  <div data-simulator>
+    <header class="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <h1 class="text-xl font-semibold tracking-tight text-slate-950">Simulación de perturbaciones</h1>
+      <p class="text-sm text-slate-500">Referencia: 220 V · Carga fija · Modelo didáctico</p>
+    </header>
 
-  <div class="mb-8 flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50 p-5 text-blue-950" role="note">
-    <svg class="mt-0.5 size-5 shrink-0 text-blue-700" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm0-11a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm-1 2a1 1 0 0 0 0 2v2a1 1 0 0 0 1 1h1a1 1 0 1 0 0-2v-2a1 1 0 0 0-1-1H9Z" clip-rule="evenodd" /></svg>
-    <div>
-      <p class="font-semibold">Simulación en preparación</p>
-      <p class="mt-1 text-sm leading-6">El esquema base está disponible. Los controles y las respuestas temporales se incorporarán después de definir el modelo y los parámetros del trabajo práctico.</p>
+    <div class="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-lg border border-blue-100 bg-blue-50/60 px-4 py-3 text-sm leading-6">
+      <p class="text-slate-600"><strong class="font-medium text-slate-800">Modelo académico:</strong> las funciones y los parámetros internos son hipótesis del ensayo.</p>
+      <a data-open-model href="#modelo-simulacion" class="font-medium text-blue-700 underline underline-offset-2">Ver funciones, valores y justificación</a>
     </div>
+
+    <section data-experiment-panel class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:grid lg:grid-cols-[16rem_minmax(0,1fr)]" aria-label="Casos y gráficos de la simulación">
+      <aside data-simulation-controls class="border-b border-slate-200 bg-slate-50/70 p-5 lg:border-b-0 lg:border-r" aria-label="Controles del ensayo">
+        <label for="caso" class="block text-sm font-semibold text-slate-800">Caso de simulación</label>
+        <select id="caso" data-scenario class="scenario-select mt-2 w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-3 pr-8 text-sm font-medium text-slate-900">
+          {SCENARIOS.map(scenario => <option value={scenario.id}>{scenario.name}</option>)}
+        </select>
+        <p data-scenario-description class="mt-3 text-sm leading-6 text-slate-600">{SCENARIOS[0].description}</p>
+
+        <fieldset class="mt-5" aria-label="Acciones de control activas">
+          <legend class="text-sm font-semibold text-slate-800">Acciones de control</legend>
+          <div class="mt-2 grid grid-cols-3 gap-2">
+            {actions.map(action => (
+              <label class="cursor-pointer" title={`Acción ${action.name}`}>
+                <input type="checkbox" data-enable-action={action.key} checked class="peer sr-only" aria-label={`Activar acción ${action.name}`} />
+                <span class="flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-500 peer-checked:border-blue-700 peer-checked:bg-blue-700 peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue-700">{action.letter}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <p data-controller-name class="mt-2 text-sm font-medium text-slate-700">PID completo</p>
+        <p data-isolated-warning hidden class="mt-1 text-sm text-amber-800">Prueba sin P: observar si logra regular.</p>
+
+        <div class="mt-4 grid grid-cols-[1fr_auto] gap-2">
+          <button data-start type="button" class="rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-800">Ejecutar</button>
+          <button data-reset type="button" class="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">Reiniciar</button>
+        </div>
+        <div class="mt-3 flex flex-wrap justify-between gap-1 text-sm text-slate-500"><span data-run-status role="status">Preparado</span><span class="tabular-nums"><span data-value="time">0,0 s</span> / <span data-total-time>14,0 s</span></span></div>
+
+        <dl class="mt-5 space-y-3 border-t border-slate-200 pt-4" aria-label="Señales actuales">
+          <div class="flex items-baseline justify-between gap-2"><dt class="text-sm text-slate-500">Red</dt><dd data-value="input" class="text-lg font-semibold tabular-nums text-amber-700">220,0 V</dd></div>
+          <div class="flex items-baseline justify-between gap-2"><dt class="text-sm text-slate-500">Salida a la carga</dt><dd data-value="output" class="text-lg font-semibold tabular-nums text-blue-700">220,0 V</dd></div>
+          <div class="flex items-baseline justify-between gap-2" title="220 V menos tensión medida."><dt class="text-sm text-slate-500">Error</dt><dd data-value="error" class="text-lg font-semibold tabular-nums text-slate-800">0,00 V</dd></div>
+        </dl>
+        <p class="mt-4 text-sm leading-6 text-slate-500">Cambiar el caso o las acciones reinicia la corrida.</p>
+      </aside>
+
+      <div data-simulation-charts class="min-w-0">
+        <ActionsChart />
+        <ResponseChart embedded compact />
+      </div>
+    </section>
+
+    <div class="mt-4" data-visible-diagram><ControlDiagram /></div>
+
+    <section class="mt-4 rounded-2xl border border-blue-100 bg-blue-50/70 px-5 py-5 sm:px-6" aria-labelledby="conclusion-titulo" aria-live="polite" aria-atomic="true">
+      <h2 id="conclusion-titulo" data-conclusion-title class="font-semibold text-slate-950">Qué observar en este caso</h2>
+      <p data-conclusion-result class="mt-2 text-sm leading-6 text-slate-700">Ejecutá el caso para observar la respuesta.</p>
+      <p data-conclusion-reading class="mt-2 text-sm leading-6 text-slate-600"></p>
+      <p data-conclusion-comparison class="mt-2 text-sm leading-6 text-slate-600" hidden></p>
+    </section>
+
+    <details data-model-details id="modelo-simulacion" class="mt-4 scroll-mt-24 overflow-hidden rounded-2xl border border-slate-200 bg-white">
+      <summary class="cursor-pointer px-5 py-4 font-medium text-slate-800 sm:px-6">Modelo utilizado: funciones, valores y justificación</summary>
+      <div class="border-t border-slate-200 px-5 py-5 sm:px-8">
+        <p class="text-sm leading-6 text-slate-500">Documento complementario para fundamentar el simulador e incorporar al TP. <a data-model-download href={modelDownloadUrl} download="modelo-y-parametros-de-la-simulacion.md" class="font-medium text-blue-700 underline underline-offset-2">Descargar en Markdown</a></p>
+        <article class="document prose prose-slate mt-5 min-w-0 max-w-none" aria-label="Funciones, parámetros e hipótesis de la simulación"><ModelContent /></article>
+      </div>
+    </details>
+
+    <div class="mt-4 flex flex-wrap items-center justify-between gap-2 px-1 text-sm leading-6 text-slate-500">
+      <p>Resultados del modelo adoptado. Las ganancias y los tiempos no fueron medidos en el PYSEL.</p>
+      <a href={modelUrl} class="font-medium text-blue-700 underline underline-offset-2">Fundamento y ecuaciones en el documento</a>
+    </div>
+    <p class="mt-1 px-1 text-sm leading-6 text-slate-500">Base teórica: Fusario, Risk, Crotti, Bursztyn y Civale, <cite>Teoría de Control para Informáticos</cite> (CEIT, 2022), §§7.3.1–7.3.6, pp. 173–180.</p>
   </div>
-
-  <ControlDiagram />
-
-  <section class="mt-8 grid gap-4 sm:grid-cols-3" aria-label="Variables del futuro simulador">
-    <div class="rounded-xl border border-slate-200 bg-white p-6">
-      <h2 class="font-semibold text-slate-950">Referencia y red</h2>
-      <p class="mt-2 text-sm leading-6 text-slate-600">Variar la tensión deseada y aplicar cambios en la alimentación para estudiar el seguimiento y el rechazo de perturbaciones.</p>
-    </div>
-    <div class="rounded-xl border border-slate-200 bg-white p-6">
-      <h2 class="font-semibold text-slate-950">Acciones P, I y D</h2>
-      <p class="mt-2 text-sm leading-6 text-slate-600">Ajustar las ganancias y observar por separado el aporte de cada acción al movimiento del actuador.</p>
-    </div>
-    <div class="rounded-xl border border-slate-200 bg-white p-6">
-      <h2 class="font-semibold text-slate-950">Salida y error</h2>
-      <p class="mt-2 text-sm leading-6 text-slate-600">Seguir la tensión eficaz, el error y la posición de la escobilla, identificando las hipótesis del modelo.</p>
-    </div>
-  </section>
-
-  <p class="mt-8 text-sm leading-6 text-slate-600">Este diagrama representa la aproximación lineal con PID ideal. La ficha comercial declara control P+D+I, pero no publica sus ganancias ni su implementación. <a href={base} class="font-medium text-blue-700 underline decoration-blue-200 underline-offset-4 hover:decoration-blue-700">Consultar el trabajo práctico</a>.</p>
 </BaseLayout>
+
+<script>
+  import '../scripts/simulator.js';
+</script>
+
+<style>
+  .scenario-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2364748b' stroke-width='1.5'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.6rem center; }
+</style>

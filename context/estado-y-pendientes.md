@@ -1,6 +1,21 @@
 # Contexto del TP: estabilizador de tensión
 
-Este archivo conserva las decisiones y el análisis de la conversación. Es una guía de trabajo del equipo, no el documento final ni una validación del producto comercial. La última versión del informe del compañero todavía debe incorporarse y compararse con este registro.
+Este archivo conserva las decisiones y el análisis de la conversación. Es una guía de trabajo del equipo, no el documento final ni una validación del producto comercial. El informe actual está incorporado en src/content/tp.md, con el diagrama exportado de Google Docs. Google Docs será la fuente principal y la adaptación de formato para la web se hará al final. La auditoría inicial que sigue debe contrastarse con esa versión.
+
+## Acuerdo actual para la simulación
+
+- Referencia física fija en 220 V; no ofrecer un ajuste de consigna como función del equipo comercial.
+- Las cuatro Xerox permanecen conectadas en una condición de carga fija. No se simulan cambios de demanda en la primera versión.
+- La excitación principal son las perturbaciones de tensión de red; se quiere observar visualmente la respuesta de las acciones P, I y D.
+- La simulación ya calcula cuatro casos de red y permite activar P/I/D, pausar, continuar y reiniciar. La tarjeta principal tiene controles a la izquierda y gráficos a la derecha: P/I/D y suma, más red/salida en voltios. Debajo se muestra el diagrama completo, siempre visible, y luego la conclusión calculada al terminar.
+- Se conservan separados comparador, PID, accionamiento, servomotor/escobilla, autotransformador y medición. La red entra por el autotransformador y la medición se toma en la salida común a las cuatro cargas.
+- Las ganancias, tiempos y límites implementados son hipótesis identificadas en el modelo. No asumir que el fabricante permite ajustarlos.
+- El documento contiene el fundamento, las ecuaciones y las hipótesis. La web se concentra en ejecutar casos específicos y observar su respuesta.
+- Base teórica principal: libro de la cátedra *Teoría de Control para Informáticos* (CEIT, 2022), consultado en el PDF aportado. Se confirmaron Laplace y teorema del valor final como temas vistos.
+- Las correcciones del informe se entregan aparte en [correcciones-documento-tp.md](correcciones-documento-tp.md); contrastar con Google Docs antes de incorporarlas. Los apartados históricos de este registro no sustituyen ese acuerdo actual.
+- El modelo ejecutado está documentado en [modelo-simulacion.md](../src/content/modelo-simulacion.md): funciones, valores, criterios didácticos, efectos y límites. El simulador lo referencia visiblemente y permite leerlo o descargarlo. Esa explicación complementaria se incorpora al informe después de contrastarla con Google Docs; no atribuir sus valores ni sus polos al PYSEL.
+
+Las propuestas anteriores de variar referencia y demanda quedan fuera del alcance inicial acordado. Los apartados posteriores las conservan como antecedentes de análisis.
 
 ## Objetivo y alcance
 
@@ -13,7 +28,7 @@ La web acompañará esa entrega con dos páginas: el contenido técnico del TP y
 - Conservar el **PYSEL EK – Serie A de 11 kVA**, monofásico, 220 V; código **96-E50**, salida de **50 A**. [S1, S2]
 - Proponer una carga de uso real: un centro de copiado con **cuatro Xerox WorkCentre 7655**, variante de alimentación europea de 220–240 V. Los equipos existen; la cantidad y el establecimiento son un caso propuesto por el equipo, no una instalación relevada. [S3]
 - Reemplazar la notebook Dell y su adaptador como carga principal. El estabilizador no necesita cambiarse para analizar este caso.
-- Usar Bolton como marco teórico y con el nivel de profundidad de la materia. La bibliografía de Civale y colaboradores es complementaria; hace falta tener los ejemplares para citar edición y páginas con precisión.
+- Usar el libro de Fusario, Risk, Crotti, Bursztyn y Civale como marco teórico principal al nivel trabajado en la materia. Bolton puede conservarse si el equipo consulta el ejemplar; no atribuirle páginas no verificadas.
 - Separar las especificaciones comerciales, los resultados calculados y las hipótesis del modelo.
 - Mantener la aplicación simple: Astro, Tailwind y JavaScript. SVG para el diagrama. Sin TypeScript adicional, ESLint, backend ni base de datos.
 
@@ -289,7 +304,7 @@ Puede publicarse como sitio estático en GitHub Pages más adelante. Falta defin
 - **S3. Xerox.** [WorkCentre 7655/7665/7675: Detailed Specifications](https://www.office.xerox.com/latest/W65SS-01U.pdf#page=17), p. 17, requisitos eléctricos para Europa. La cantidad de cuatro equipos es una elección nuestra.
 - **S4. Fuji Electric India.** [Servo Controlled Voltage Stabilizer](https://www.india.fujielectric.com/resources/technical-guide/servo-stabilizer). Referencia de arquitectura genérica: no atribuir un transformador buck-boost ni tiempos de esa marca al PYSEL sin evidencia específica.
 - **S5. Bolton, W.** *Ingeniería de Control*, 2.ª edición, Alfaomega, según la bibliografía aportada. Es el marco conceptual pedido. Falta consultar el ejemplar para confirmar año y páginas; no inventar citas textuales ni paginación.
-- **S6. Fusario, R.; Risk, M.; Crotti, P.; Bursztyn, A.; Civale, O.** *Teoría de Control para Informáticos*, CEIT, UTN.BA, 2022, según la referencia aportada. No se dispone aquí del libro completo; verificar los datos contra el ejemplar de la cátedra.
+- **S6. Fusario, R.; Risk, M.; Crotti, P.; Bursztyn, A.; Civale, O.** *Teoría de Control para Informáticos*, CEIT, 2022. Ejemplar de la cátedra consultado: lazo cerrado, pp. 57–59; perturbaciones, pp. 64–66; respuesta y error, pp. 135–142; controladores, pp. 173–180. Se usa numeración impresa (contador PDF: sumar 21). El PDF no se incorpora al repositorio ni se publica con la web.
 - **S7. University of Michigan, Control Tutorials for MATLAB and Simulink.** [Steady-State Error](https://ctms.engin.umich.edu/CTMS/index.php?aux=Extras_Ess). Apoyo sobre valor final, tipo de sistema y entradas de prueba.
 - **S8. MathWorks.** [Proportional-Integral-Derivative (PID) Controllers](https://www.mathworks.com/help/control/ug/proportional-integral-derivative-pid-controllers.html) y [PID model](https://www.mathworks.com/help/control/ref/pid.html). Apoyo para formas del controlador y derivada filtrada.
 
