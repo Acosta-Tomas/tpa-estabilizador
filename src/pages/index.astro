@@ -1,16 +1,39 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Content, getHeadings } from '../content/tp.md';
+
+const headings = getHeadings().filter(({ depth }) => depth >= 1 && depth <= 3);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Trabajo práctico">
+  <header class="mb-10 max-w-3xl">
+    <p class="mb-3 text-sm font-semibold tracking-wide text-blue-700">TEORÍA DE CONTROL</p>
+    <h1 class="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">Estabilización de tensión</h1>
+    <p class="mt-4 text-lg leading-8 text-slate-600">Análisis de un estabilizador monofásico y del lazo que regula la tensión entregada a la carga.</p>
+    <div class="mt-5 flex flex-wrap gap-2 text-sm font-medium text-slate-600">
+      <span class="rounded-md border border-slate-200 bg-white px-3 py-1">220 V CA</span>
+      <span class="rounded-md border border-slate-200 bg-white px-3 py-1">11 kVA · 50 A</span>
+      <span class="rounded-md border border-blue-100 bg-blue-50 px-3 py-1 text-blue-700">Realimentación negativa</span>
+    </div>
+  </header>
+
+  <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-12">
+    <article class="document prose prose-slate min-w-0 max-w-none rounded-2xl border border-slate-200 bg-white px-6 py-3 sm:px-10 sm:py-6" aria-label="Documento del trabajo práctico">
+      <Content />
+    </article>
+    {headings.length > 0 && (
+      <aside class="order-first lg:order-last lg:sticky lg:top-28" aria-label="Índice del documento">
+        <nav class="rounded-xl border border-slate-200 bg-white p-5 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto" aria-labelledby="indice-titulo">
+          <h2 id="indice-titulo" class="mb-3 text-sm font-semibold text-slate-950">En esta página</h2>
+          <ul class="space-y-1 text-sm">
+            {headings.map(({ depth, slug, text }) => (
+              <li>
+                <a href={`#${slug}`} class:list={['block rounded-md py-2 leading-5 text-slate-600 hover:bg-slate-50 hover:text-blue-700', depth >= 3 ? 'pl-5 pr-2' : 'px-2']}>{text}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </aside>
+    )}
+  </div>
+</BaseLayout>

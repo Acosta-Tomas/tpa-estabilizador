@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-padding-top: 8rem; }
+  body { margin: 0; }
+  ::selection { background: #dbeafe; color: #172554; }
+  :focus-visible { outline: 3px solid #2563eb; outline-offset: 4px; }
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 50;
+  top: 0.75rem;
+  left: 1rem;
+  transform: translateY(-200%);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: #1d4ed8;
+  color: white;
+}
+.skip-link:focus { transform: translateY(0); }
+
+.document { font-size: 1rem; line-height: 1.85; overflow-wrap: anywhere; }
+.document :is(h1, h2, h3, h4) { scroll-margin-top: 1rem; letter-spacing: -0.025em; }
+.document h1 { font-size: 2rem; }
+.document h2 { font-size: 1.5rem; }
+.document h3 { font-size: 1.15rem; }
+.document a { color: #1d4ed8; text-decoration-color: #bfdbfe; text-underline-offset: 0.2em; }
+.document a:hover { text-decoration-color: #1d4ed8; }
+.document blockquote {
+  border-left: 3px solid #93c5fd;
+  border-radius: 0 0.5rem 0.5rem 0;
+  padding: 0.5rem 1.25rem;
+  background: #eff6ff;
+  color: #334155;
+  font-style: normal;
+  font-weight: normal;
+  quotes: none;
+}
+.document blockquote p { margin: 0.5rem 0; }
+.document blockquote p::before, .document blockquote p::after { content: none; }
+.document pre { max-width: 100%; overflow-x: auto; border-radius: 0.75rem; }
+.document :not(pre) > code { border-radius: 0.25rem; background: #f1f5f9; padding: 0.15rem 0.35rem; font-weight: 500; }
+.document :not(pre) > code::before, .document :not(pre) > code::after { content: none; }
+.document table { display: block; max-width: 100%; overflow-x: auto; font-size: 0.95rem; line-height: 1.6; }
+.document th { white-space: nowrap; background: #f8fafc; }
+.document :is(th, td) { padding: 0.8rem 1rem; border-bottom: 1px solid #e2e8f0; }
+.document img { height: auto; max-width: 100%; border-radius: 0.75rem; }
+.document .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 0.5rem 0; }
+.document .katex { font-size: 1.1em; overflow-wrap: normal; }
+.diagram-scroll { background-image: radial-gradient(#e2e8f0 0.8px, transparent 0.8px); background-size: 16px 16px; }
+
+@media print {
+  body { background: white; }
+  body > header, body > footer, aside, .skip-link { display: none; }
+  main { max-width: none; padding: 0 !important; }
+  .document { border: 0; padding: 0; }
+  .document table { display: table; font-size: 0.85rem; }
+  .document :is(pre, blockquote, img), figure { break-inside: avoid; }
+}

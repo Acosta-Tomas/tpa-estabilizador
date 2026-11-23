@@ -1,43 +1,59 @@
-# Astro Starter Kit: Minimal
+# TPA · Estabilizador de tensión
 
-```sh
-npm create astro@latest -- --template minimal
+Sitio académico en Astro y Tailwind para el análisis de un estabilizador monofásico y su futura simulación de control.
+
+## Trabajar localmente
+
+En WSL, desde la raíz del proyecto:
+
+```bash
+cd ~/repos/tpa-estabilizador
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Abrir la dirección local indicada por Astro. Si el servidor ya está iniciado en segundo plano, no hace falta iniciar otro:
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```bash
+npm run astro -- dev status
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Para iniciarlo en segundo plano, ver sus registros o detenerlo:
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+```bash
+npm run dev -- --background
+npm run astro -- dev logs
+npm run astro -- dev stop
+```
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Pegar el documento del TP
 
-## 🧞 Commands
+**Reemplazar el contenido de `src/content/tp.md` por el Markdown del informe.** No hace falta editar componentes ni agregar una cabecera YAML.
 
-All commands are run from the root of the project, from a terminal:
+Ver [la guía de carga](context/como-cargar-el-tp.md) para títulos, tablas, fórmulas, imágenes y fuentes. El índice de la página se genera a partir de los encabezados.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Páginas y archivos
 
-## 👀 Want to learn more?
+| Ruta o archivo | Propósito |
+| --- | --- |
+| `/` | Documento del TP |
+| `/simulacion/` | Página preparada para la simulación |
+| `src/content/tp.md` | Texto del documento publicado |
+| `context/estado-y-pendientes.md` | Decisiones, modelo, fuentes y pendientes del equipo |
+| `context/como-cargar-el-tp.md` | Instrucciones para pegar el informe |
+| `src/components/` | Navbar y diagrama SVG reutilizables |
+| `src/layouts/BaseLayout.astro` | Estructura común de ambas páginas |
+| `src/styles/global.css` | Tailwind y estilos del documento |
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+La simulación tiene por ahora un diagrama estático del modelo y una explicación de las variables previstas. Todavía no ejecuta cálculos ni ofrece controles numéricos. El informe lo incorpora el compañero en `src/content/tp.md`. Hasta entonces, la página muestra únicamente un aviso de documento pendiente. El resumen de la conversación permanece en `context/estado-y-pendientes.md` y no se publica como informe.
+
+## Generar el sitio
+
+```bash
+npm run build
+npm run preview
+```
+
+El resultado estático queda en `dist/`. El soporte de ecuaciones usa `@astrojs/markdown-remark`, `remark-math`, `rehype-katex` y KaTeX; se procesa durante la construcción. El contenido no depende de un servicio remoto para dibujar fórmulas.
+
+La navegación usa el `BASE_URL` de Astro. Para GitHub Pages todavía falta definir el repositorio, configurar `site`/`base` y preparar el despliegue.

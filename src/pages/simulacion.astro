@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ControlDiagram from '../components/ControlDiagram.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<BaseLayout title="Simulación" active="simulacion">
+  <header class="mb-8 max-w-3xl">
+    <p class="mb-3 text-sm font-semibold tracking-wide text-blue-700">SIMULACIÓN DEL SISTEMA</p>
+    <h1 class="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">Del error a la corrección</h1>
+    <p class="mt-4 text-lg leading-8 text-slate-600">Un espacio para observar cómo la referencia, las perturbaciones y las acciones del controlador intervienen en la tensión de salida.</p>
+  </header>
+
+  <div class="mb-8 flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50 p-5 text-blue-950" role="note">
+    <svg class="mt-0.5 size-5 shrink-0 text-blue-700" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm0-11a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm-1 2a1 1 0 0 0 0 2v2a1 1 0 0 0 1 1h1a1 1 0 1 0 0-2v-2a1 1 0 0 0-1-1H9Z" clip-rule="evenodd" /></svg>
+    <div>
+      <p class="font-semibold">Simulación en preparación</p>
+      <p class="mt-1 text-sm leading-6">El esquema base está disponible. Los controles y las respuestas temporales se incorporarán después de definir el modelo y los parámetros del trabajo práctico.</p>
+    </div>
+  </div>
+
+  <ControlDiagram />
+
+  <section class="mt-8 grid gap-4 sm:grid-cols-3" aria-label="Variables del futuro simulador">
+    <div class="rounded-xl border border-slate-200 bg-white p-6">
+      <h2 class="font-semibold text-slate-950">Referencia y red</h2>
+      <p class="mt-2 text-sm leading-6 text-slate-600">Variar la tensión deseada y aplicar cambios en la alimentación para estudiar el seguimiento y el rechazo de perturbaciones.</p>
+    </div>
+    <div class="rounded-xl border border-slate-200 bg-white p-6">
+      <h2 class="font-semibold text-slate-950">Acciones P, I y D</h2>
+      <p class="mt-2 text-sm leading-6 text-slate-600">Ajustar las ganancias y observar por separado el aporte de cada acción al movimiento del actuador.</p>
+    </div>
+    <div class="rounded-xl border border-slate-200 bg-white p-6">
+      <h2 class="font-semibold text-slate-950">Salida y error</h2>
+      <p class="mt-2 text-sm leading-6 text-slate-600">Seguir la tensión eficaz, el error y la posición de la escobilla, identificando las hipótesis del modelo.</p>
+    </div>
+  </section>
+
+  <p class="mt-8 text-sm leading-6 text-slate-600">Este diagrama representa la aproximación lineal con PID ideal. La ficha comercial declara control P+D+I, pero no publica sus ganancias ni su implementación. <a href={base} class="font-medium text-blue-700 underline decoration-blue-200 underline-offset-4 hover:decoration-blue-700">Consultar el trabajo práctico</a>.</p>
+</BaseLayout>

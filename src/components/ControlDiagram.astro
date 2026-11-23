@@ -1,0 +1,53 @@
+<figure aria-labelledby="diagrama-titulo" class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+  <figcaption class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-6 py-5">
+    <h2 id="diagrama-titulo" class="font-semibold text-slate-950">Lazo de control</h2>
+    <span class="rounded-md bg-slate-100 px-2.5 py-1 text-sm text-slate-600">Modelo linealizado · H(s) = 1</span>
+  </figcaption>
+  <div class="diagram-scroll overflow-x-auto px-4 py-8 sm:px-6" tabindex="0" role="region" aria-label="Diagrama de bloques; desplazable horizontalmente en pantallas pequeñas">
+    <svg viewBox="0 0 1040 350" class="mx-auto w-full min-w-[850px] max-w-6xl" role="img" aria-labelledby="lazo-title lazo-desc">
+      <title id="lazo-title">Realimentación negativa con perturbación de red</title>
+      <desc id="lazo-desc">R entra al comparador, cuya salida E alimenta C(s), controlador PID. La orden U entra en G(s), planta equivalente con accionamiento, motor, integración de posición y ganancia de regulación. Se suma k cero D, variación de red, para obtener Y. La salida vuelve a la entrada negativa mediante H(s) igual a uno. Todas las señales son desviaciones respecto del equilibrio.</desc>
+      <defs>
+        <marker id="signal-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" />
+        </marker>
+      </defs>
+      <g fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#signal-arrow)">
+        <path d="M52 155 H153" />
+        <path d="M207 155 H278" />
+        <path d="M458 155 H524" />
+        <path d="M764 155 H813" />
+        <path d="M867 155 H985" />
+        <path d="M840 57 V128" />
+        <path d="M925 155 V287 H629" />
+        <path d="M489 287 H180 V182" />
+      </g>
+      <rect x="280" y="111" width="178" height="88" rx="12" fill="#eff6ff" stroke="#93c5fd" />
+      <rect x="526" y="111" width="238" height="88" rx="12" fill="#f8fafc" stroke="#cbd5e1" />
+      <rect x="489" y="261" width="140" height="52" rx="10" fill="#f8fafc" stroke="#cbd5e1" />
+      <circle cx="180" cy="155" r="26" fill="#fff" stroke="#94a3b8" stroke-width="2" />
+      <circle cx="840" cy="155" r="26" fill="#fff" stroke="#94a3b8" stroke-width="2" />
+      <circle cx="925" cy="155" r="4" fill="#64748b" />
+      <g fill="#0f172a" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" text-anchor="middle">
+        <text x="97" y="137">R(s)</text>
+        <text x="241" y="137">E(s)</text>
+        <text x="491" y="137">U(s)</text>
+        <text x="961" y="137">Y(s)</text>
+        <text x="840" y="37">k₀ D(s)</text>
+        <text x="369" y="148" font-weight="600" fill="#1d4ed8">Controlador C(s)</text>
+        <text x="369" y="177" font-size="16" fill="#475569">PID ideal</text>
+        <text x="645" y="148" font-weight="600">Planta G(s)</text>
+        <text x="645" y="177" font-size="16" fill="#475569">K / [s (τₘ s + 1)]</text>
+        <text x="559" y="293" font-size="17">H(s) = 1</text>
+        <text x="180" y="162" font-size="26">Σ</text>
+        <text x="840" y="162" font-size="26">Σ</text>
+        <text x="144" y="145" font-size="16">+</text>
+        <text x="194" y="200" font-size="20">−</text>
+        <text x="804" y="145" font-size="16">+</text>
+        <text x="860" y="120" font-size="16">+</text>
+        <text x="295" y="326" font-size="16" fill="#64748b">Realimentación de la tensión de salida</text>
+      </g>
+    </svg>
+  </div>
+  <p class="border-t border-slate-100 px-6 py-4 text-sm leading-6 text-slate-500">Las señales representan variaciones respecto del punto de funcionamiento. D(s) es la variación de la tensión de red; R(s) es la variación de la referencia.</p>
+</figure>
