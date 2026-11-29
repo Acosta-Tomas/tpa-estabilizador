@@ -2,15 +2,15 @@
 
 **Trabajo de referencia:** ESTABILIZADOR DE TENSIÓN PARA CUATRO XEROX WORKCENTRE 7655.
 
-**Revisión actual: 29/11/2026.** Este es el archivo de trabajo del repositorio. El desarrollo siguiente usa la estructura acordada: conversión de posición a tensión equivalente, sumador y proceso eléctrico posterior. Las funciones permanecen desconocidas. Google Docs continúa siendo el documento de entrega del equipo.
+**Revisión actual: 29/11/2026.** Este es el archivo de trabajo del repositorio. El desarrollo siguiente usa la estructura acordada: conversión de posición a tensión equivalente, sumador y proceso eléctrico posterior. Primero se obtienen las relaciones generales y después se adoptan funciones simbólicas sencillas, sin valores numéricos. Google Docs continúa siendo el documento de entrega del equipo.
 
 ## Cambios que se propone incorporar al informe
 
 - Presentar el modelo del autotransformador como una hipótesis explícita para el análisis lineal.
 - Conservar separados controlador, accionamiento, servomotor con escobilla, conversión de posición, proceso eléctrico y medición.
 - Reunir en un apartado el diagrama completo, los dos casos redibujados al pasivar, sus transferencias y la salida conjunta.
-- Desarrollar el PID paralelo al final de ese apartado, identificándolo como una representación adoptada.
-- Revisar después el análisis del error. Las funciones concretas y los valores para simular se tratarán en la sección de simulación.
+- Desarrollar el PID paralelo después de las transferencias generales, identificándolo como una representación adoptada. Luego incorporar las hipótesis de los bloques y las transferencias polinómicas.
+- Mantener coherentes los apartados 4.6, 4.7 y 4.8 al trasladarlos al informe: las funciones particulares se justifican en 4.7.8 y el error se desarrolla después, contando primero los integradores y comprobando las condiciones de aplicación de los límites. Los valores numéricos quedan para la simulación.
 
 ## 9. Desarrollo revisado para incorporar al TP
 
@@ -24,7 +24,7 @@ Esta estructura permite aplicar las herramientas de diagramas de bloques y pasiv
 
 En un autotransformador variable, la posición de la escobilla determina una toma del bobinado. En el modelo ideal, la relación de espiras determina la relación entre tensiones. Estos principios físicos están respaldados por las referencias [1] y [2]. La separación en los bloques lineales de este análisis es una decisión del modelo académico.
 
-No se asignan todavía formas particulares ni valores a las funciones del accionamiento, del motor o del proceso eléctrico. Tampoco se supone que el fabricante permita modificarlas.
+En esta primera parte se conservan las funciones genéricas. Las formas particulares se adoptan y justifican en 4.7.8, después de obtener las relaciones generales; los valores se reservan para la simulación. No se supone que el fabricante permita modificarlos.
 
 ### 4.7.2. Diagrama completo y definición de bloques
 
@@ -57,10 +57,10 @@ La tensión física de alimentación es $V_{in}(t)=220+d(t)$. Para las transfere
 
 ### 4.7.3. Ecuaciones del lazo
 
-El comparador obtiene el error:
+La señal medida que vuelve por la realimentación es $V_m(s)=H(s)Y(s)$. El comparador obtiene el error:
 
 $$
-E(s)=R(s)-H(s)Y(s)
+E(s)=R(s)-V_m(s)=R(s)-H(s)Y(s)
 $$
 
 Los bloques anteriores al sumador del autotransformador cumplen:
@@ -251,17 +251,334 @@ Y(s)=\frac{
 }
 $$
 
-El mismo controlador interviene en el seguimiento de referencia y en la respuesta frente a la alimentación. Las funciones y ganancias permanecen simbólicas. Las formas particulares y los valores necesarios para calcular curvas se justificarán en el apartado de simulación.
+El mismo controlador interviene en el seguimiento de referencia y en la respuesta frente a la alimentación. A continuación se adoptan formas particulares para los bloques y se obtienen expresiones polinómicas, manteniendo sus parámetros simbólicos. Los valores necesarios para calcular curvas se justificarán en el apartado de simulación.
 
-## Próximo apartado: análisis del error
+### 4.7.8. Hipótesis simplificadoras para continuar el análisis
 
-El análisis del error queda pendiente de discusión. Se partirá de la ecuación del comparador y de las transferencias obtenidas. Todavía no se fijan entradas de prueba ni se calculan errores estacionarios para este modelo.
+Hasta aquí se obtuvieron las relaciones generales sin fijar la forma de las funciones. Para avanzar hacia expresiones polinómicas se adopta ahora el siguiente modelo académico, conservando el diagrama y los nombres anteriores.
+
+| Bloque | Función adoptada | Hipótesis y justificación |
+| --- | --- | --- |
+| Etapa de accionamiento | $G_a(s)=K_a$ | Se aproxima como una adaptación proporcional de la señal, con dinámica despreciable frente a la del movimiento mecánico. |
+| Servomotor y escobilla | $G_m(s)=\dfrac{K_m}{s(\tau_m s+1)}$ | Se supone una respuesta de primer orden para la velocidad. La posición se obtiene integrando esa velocidad. |
+| Conversión posición–tensión | $G_{pos}(s)=K_{pos}$ | En la condición de funcionamiento estudiada, el efecto de la posición se aproxima mediante una conversión proporcional a tensión equivalente. |
+| Proceso eléctrico posterior al sumador | $G_{auto}(s)=K_{auto}$ | Se mantiene el proceso después del sumador y se aproxima como una ganancia. Su dinámica eléctrica se considera despreciable frente a la mecánica. |
+| Medición de tensión | $H(s)=K_h$ | Se supone una medición proporcional e instantánea. $K_h=1$ sería el caso ideal calibrado en la misma escala que la referencia; aquí se mantiene simbólica. |
+
+Estas funciones no son datos identificados del fabricante. Expresan las hipótesis elegidas para estudiar el control. Suponer bloques eléctricos estáticos no significa que la regulación sea instantánea: la corrección de posición conserva la dinámica del servomotor.
+
+La hipótesis del servomotor se expresa en el tiempo como:
+
+$$
+\tau_m\frac{dv(t)}{dt}+v(t)=K_m a(t),\qquad \frac{dx(t)}{dt}=v(t)
+$$
+
+Con condiciones iniciales nulas, la transferencia de la señal aplicada al motor a la velocidad es $K_m/(\tau_m s+1)$; la transferencia de velocidad a posición es $1/s$. Por su conexión en serie:
+
+$$
+G_m(s)=\frac{X(s)}{A(s)}=\frac{K_m}{\tau_m s+1}\frac{1}{s}
+=\frac{K_m}{s(\tau_m s+1)}
+$$
+
+El factor $1/s$ responde a la relación entre posición y velocidad. La respuesta de primer orden de la velocidad es la aproximación adoptada. Se considera $\tau_m>0$ y se eligen sentidos y escalas de las señales para que las ganancias de la planta y de la medición sean positivas.
+
+Para abreviar las cuentas, sin agrupar los componentes en los dibujos, se define:
+
+$$
+K=K_aK_mK_{pos}K_{auto}
+$$
+
+La planta completa queda:
+
+$$
+\boxed{G(s)=G_a(s)G_m(s)G_{pos}(s)G_{auto}(s)
+=\frac{K}{s(\tau_m s+1)}}
+$$
+
+Todos los parámetros se mantienen como letras. Sus valores y los criterios para elegirlos se desarrollarán al preparar la simulación.
+
+### 4.7.9. Transferencias polinómicas del modelo adoptado
+
+Se sustituyen las hipótesis anteriores en las transferencias generales ya obtenidas. Para el PID paralelo ideal:
+
+$$
+C(s)=K_p+\frac{K_i}{s}+K_ds
+=\frac{K_ds^2+K_ps+K_i}{s}
+$$
+
+El producto del lazo es:
+
+$$
+C(s)G(s)H(s)=\frac{KK_h(K_ds^2+K_ps+K_i)}{s^2(\tau_m s+1)}
+$$
+
+Al llevar $1+C(s)G(s)H(s)$ a denominador común y desarrollar el numerador, aparece el polinomio:
+
+$$
+\tau_m s^3+(1+KK_hK_d)s^2+KK_hK_ps+KK_hK_i
+$$
+
+**Perturbación pasivada.** La transferencia referencia–salida resulta:
+
+$$
+\boxed{
+T_R(s)=\left.\frac{Y(s)}{R(s)}\right|_{V_{in}(s)=0}
+=\frac{K(K_ds^2+K_ps+K_i)}
+{\tau_m s^3+(1+KK_hK_d)s^2+KK_hK_ps+KK_hK_i}
+}
+$$
+
+**Referencia pasivada.** Se conserva el recorrido de la alimentación, cuyo bloque directo es ahora $G_{auto}(s)=K_{auto}$:
+
+$$
+\boxed{
+T_{in}(s)=\left.\frac{Y(s)}{V_{in}(s)}\right|_{R(s)=0}
+=\frac{K_{auto}s^2(\tau_m s+1)}
+{\tau_m s^3+(1+KK_hK_d)s^2+KK_hK_ps+KK_hK_i}
+}
+$$
+
+Ambas expresiones mantienen el mismo denominador. El numerador de $T_{in}(s)$ incluye $s^2(\tau_m s+1)$ por la operación de llevar la expresión general a denominador común; no representa un bloque agregado al camino de la red.
+
+La salida conjunta conserva la relación de superposición:
+
+$$
+Y(s)=T_R(s)R(s)+T_{in}(s)V_{in}(s)
+$$
+
+Sustituyendo las dos expresiones polinómicas:
+
+$$
+\boxed{
+Y(s)=\frac{
+K(K_ds^2+K_ps+K_i)R(s)+K_{auto}s^2(\tau_m s+1)V_{in}(s)
+}{\tau_m s^3+(1+KK_hK_d)s^2+KK_hK_ps+KK_hK_i}
+}
+$$
+
+El desarrollo corresponde al PID ideal completo, con acción integral activa. Si se desactivan acciones, se sustituirán sus ganancias por cero y se simplificará la transferencia antes de clasificar polos o tipo de sistema. El denominador genérico de tercer grado no demuestra por sí mismo estabilidad.
+
+El apartado 4.8 parte de estas funciones y de la señal medida $V_m(s)=H(s)Y(s)=K_hY(s)$ para clasificar el tipo y analizar el error ante las entradas de prueba elegidas. Los resultados corresponden a este modelo académico y sus hipótesis.
+
+## 4.8. Análisis del error del modelo adoptado
+
+Se estudia el PID paralelo completo y la planta propuesta en 4.7.8. Las ganancias permanecen simbólicas; no se desactivan por separado las acciones P, I y D. Se considera un escalón de referencia como ensayo teórico complementario y tres perturbaciones de alimentación: escalón, rampa y pulso finito.
+
+### 4.8.1. Señal de error y efecto de cada entrada
+
+Se conserva el nombre de la señal medida que vuelve por la realimentación:
+
+$$
+V_m(s)=H(s)Y(s),\qquad E(s)=R(s)-V_m(s)
+$$
+
+El análisis se refiere al error del comparador. Con una medición ideal calibrada, $K_h=1$, coincide con el error de tensión en la escala de la referencia. Las entradas de prueba describen cambios aplicados a partir de la condición de operación; los niveles físicos de tensión se indican en cada ensayo. Los ceros empleados al pasivar significan que no se introduce un cambio por ese canal; la consigna física sigue siendo 220 V durante los ensayos de red.
+
+De las relaciones de los bloques se obtiene:
+
+$$
+Y(s)=C(s)G(s)E(s)+G_{auto}(s)V_{in}(s)
+$$
+
+Al sustituirla en la ecuación del comparador:
+
+$$
+E(s)\left[1+C(s)G(s)H(s)\right]
+=R(s)-H(s)G_{auto}(s)V_{in}(s)
+$$
+
+Por lo tanto:
+
+$$
+\boxed{E(s)=\frac{R(s)-H(s)G_{auto}(s)V_{in}(s)}{1+C(s)G(s)H(s)}}
+$$
+
+Con perturbación pasivada, la transferencia referencia–error es $1/[1+C(s)G(s)H(s)]$. Con referencia pasivada, la transferencia alimentación–error es $-H(s)G_{auto}(s)/[1+C(s)G(s)H(s)]$. Se utilizan las mismas formas de prueba, pero respetando el recorrido de cada entrada. El libro desarrolla el seguimiento de referencia y luego el error por perturbaciones en §6.7. [3, pp. 138–142]
+
+### 4.8.2. Constantes de error y tipo de sistema
+
+Para relacionar la clasificación con el análisis del error, se parte del producto del lazo:
+
+$$
+L(s)=C(s)G(s)H(s)=\frac{KK_h(K_ds^2+K_ps+K_i)}{s^2(\tau_m s+1)}
+$$
+
+Se conserva $H(s)$: el error analizado es $R(s)-V_m(s)$, cuya transferencia desde la referencia es $E(s)/R(s)=1/[1+L(s)]$ con la perturbación pasivada. Las constantes estáticas de error de posición, velocidad y aceleración se obtienen con los límites del cuadro siguiente. El subíndice «err» permite distinguirlas de $K_p$, ganancia proporcional del PID, y de $K_a$, ganancia del accionamiento. [3, pp. 139–142]
+
+| Constante de error | Límite | Resultado con el PID completo |
+| --- | --- | --- |
+| Posición | $K_{p,\mathrm{err}}=\lim_{s\to0}L(s)$ | $\infty$ |
+| Velocidad | $K_{v,\mathrm{err}}=\lim_{s\to0}sL(s)$ | $\infty$ |
+| Aceleración | $K_{a,\mathrm{err}}=\lim_{s\to0}s^2L(s)$ | $KK_hK_i$, finito y distinto de cero |
+
+Se consideran las ganancias positivas adoptadas y $K_i\neq0$. En particular, al multiplicar por $s^2$:
+
+$$
+\lim_{s\to0}s^2L(s)
+=\lim_{s\to0}\frac{KK_h(K_ds^2+K_ps+K_i)}{\tau_m s+1}
+=KK_hK_i
+$$
+
+**Este patrón corresponde a un sistema tipo 2.** También puede reconocerse directamente por los dos integradores que permanecen en $L(s)$ después de simplificar: el numerador no se anula en el origen y quedan dos factores $s$ en el denominador. [3, p. 139]
+
+| Origen del integrador | Cantidad |
+| --- | ---: |
+| Integración de velocidad para obtener posición | 1 |
+| Acción integral del PID | 1 |
+| Total del producto del lazo | 2 |
+
+Las constantes anteriores permiten relacionar el tipo con el patrón de errores del cuadro 6.1 del libro. Un único resultado de error cero no alcanza para distinguir tipos: tanto un sistema tipo 1 como uno tipo 2 pueden tener error nulo ante un escalón. El tipo y el orden tampoco son lo mismo: el denominador genérico de lazo cerrado de 4.7.9 es cúbico y el producto del lazo tiene dos integradores.
+
+### 4.8.3. Teorema del valor final y condiciones
+
+Para abreviar las expresiones, se denomina $P_{LC}(s)$ al polinomio común de los denominadores de lazo cerrado ya obtenido:
+
+$$
+P_{LC}(s)=\tau_m s^3+(1+KK_hK_d)s^2+KK_hK_ps+KK_hK_i
+$$
+
+La expresión general del error, al sustituir las hipótesis del modelo, queda:
+
+$$
+\boxed{E(s)=\frac{s^2(\tau_m s+1)\left[R(s)-K_hK_{auto}V_{in}(s)\right]}{P_{LC}(s)}}
+$$
+
+Se aplica el teorema del valor final:
+
+$$
+e_{ss}=\lim_{t\to\infty}e(t)=\lim_{s\to0}sE(s)
+$$
+
+Los resultados siguientes son **condicionales a que el lazo cerrado sea estable y se cumplan las condiciones del teorema**; en particular, los polos de $sE(s)$ deben quedar en el semiplano izquierdo. El tipo 2 no demuestra estabilidad. Esta debe comprobarse al seleccionar los parámetros. Se usa el modelo lineal ideal sin límites activos de actuación ni recorrido.
+
+Para el PID completo, $P_{LC}(0)=KK_hK_i\neq0$. Esa propiedad permite resolver los límites sin fijar números. El teorema determina el error cuando el tiempo tiende a infinito; no determina el máximo error transitorio ni el tiempo de recuperación. [3, pp. 138–142]
+
+Como comprobación de la clasificación, el cuadro 6.1 indica que un tipo 2 tiene error nulo ante escalón y rampa de referencia, y finito ante parábola. Si se ensayara $R(s)=a/s^3$, con la perturbación pasivada, este modelo daría $e_{ss}=a/(KK_hK_i)=a/K_{a,\mathrm{err}}$. Esto explica dónde aparece el error finito distinto de cero; se incluye para interpretar el tipo, sin agregar una parábola a los escenarios de simulación acordados.
+
+### 4.8.4. Escalón de referencia como ensayo teórico
+
+Se considera una aplicación inicial idealizada de la consigna, que luego permanece fija. Es un ensayo matemático de seguimiento, no una reproducción del encendido eléctrico del PYSEL. El modelo alrededor de la condición nominal no está validado para describir todo el arranque desde 0 hasta 220 V; por eso se conserva una amplitud simbólica $r_0$.
+
+Con perturbación pasivada:
+
+$$
+R(s)=\frac{r_0}{s},\qquad V_{in}(s)=0
+$$
+
+$$
+E_{ref}(s)=\frac{r_0s(\tau_m s+1)}{P_{LC}(s)}
+$$
+
+Aplicando el teorema:
+
+$$
+e_{ss,ref}=\lim_{s\to0}\frac{r_0s^2(\tau_m s+1)}{P_{LC}(s)}=0
+$$
+
+**Resultado:** el error del comparador tiende a cero ante el escalón de referencia, bajo las condiciones indicadas. Este caso conecta el modelo con el desarrollo clásico de error de seguimiento del libro. No se incorpora un ajuste de referencia a la simulación del funcionamiento normal.
+
+### 4.8.5. Perturbación de red escalón
+
+La referencia física permanece en 220 V. La red cambia y queda en el nuevo valor; por ejemplo, una caída de 220 a 190 V corresponde a una amplitud de prueba $d_0=-30$ V. En las ecuaciones del modelo:
+
+$$
+R(s)=0,\qquad V_{in}(s)=\frac{d_0}{s}
+$$
+
+$$
+E_{esc}(s)=-\frac{K_hK_{auto}d_0s(\tau_m s+1)}{P_{LC}(s)}
+$$
+
+$$
+e_{ss,esc}=\lim_{s\to0}-\frac{K_hK_{auto}d_0s^2(\tau_m s+1)}{P_{LC}(s)}=0
+$$
+
+**Resultado:** el modelo puede compensar la perturbación constante y anular el error del comparador en régimen permanente. No significa que el error sea cero al producirse la caída ni durante la corrección.
+
+### 4.8.6. Perturbación de red rampa
+
+Se considera primero una rampa ideal de pendiente $b$, expresada en V/s, con referencia fija:
+
+$$
+R(s)=0,\qquad V_{in}(s)=\frac{b}{s^2}
+$$
+
+$$
+E_{rampa}(s)=-\frac{K_hK_{auto}b(\tau_m s+1)}{P_{LC}(s)}
+$$
+
+$$
+e_{ss,rampa}=\lim_{s\to0}-\frac{K_hK_{auto}b\,s(\tau_m s+1)}{P_{LC}(s)}=0
+$$
+
+**Resultado:** en el modelo ideal estable, el error frente a la rampa de alimentación tiende a cero. En este modelo particular, el camino de perturbación hacia el error difiere del de referencia por el factor constante $-K_hK_{auto}$; por eso conserva aquí esa propiedad de anulación del error.
+
+La rampa indefinida es una prueba matemática. En la simulación se aplicará una subida limitada, por ejemplo de 220 a 230 V, y luego se mantendrá la red. Se observará el error durante la subida y después de detenerla. El error final de esa corrida pertenece a la etapa de red constante; no debe confundirse con el resultado teórico de una rampa que continúa creciendo.
+
+### 4.8.7. Perturbación de red pulso finito
+
+El pulso representa una excursión temporal: la red sube, permanece elevada durante un tiempo $T>0$ y vuelve a 220 V. Para respetar el rango de entrada de 160–230 V publicado por PYSEL, se propone el ejemplo 220 → 230 → 220 V, con amplitud $d_0=10$ V. La duración $T$ será una elección del ensayo, no un dato del fabricante. [4, p. 2]
+
+![Pulso de red compuesto por una subida y un retorno](diagramas-transferencias/09-pulso-red.png)
+
+**Figura 5.** Perfil de entrada del ensayo. En el instante inicial se aplica un escalón de +10 V; en $T$ se aplica otro de −10 V. El dibujo muestra la red aplicada, no una respuesta calculada del estabilizador.
+
+La alimentación física del ejemplo es:
+
+$$
+V_{in}(t)=\begin{cases}
+220\ \mathrm{V},&t<0,\\
+230\ \mathrm{V},&0\leq t<T,\\
+220\ \mathrm{V},&t\geq T.
+\end{cases}
+$$
+
+En el modelo de análisis, el pulso se expresa como la suma de un escalón $+d_0$ y otro $-d_0$ retrasado un tiempo $T$:
+
+$$
+R(s)=0,\qquad V_{in}(s)=\frac{d_0}{s}\left(1-e^{-Ts}\right)
+$$
+
+Al sustituirlo en la transferencia del error:
+
+$$
+E_{pulso}(s)=-\frac{K_hK_{auto}d_0s(\tau_m s+1)\left(1-e^{-Ts}\right)}{P_{LC}(s)}
+$$
+
+También puede escribirse:
+
+$$
+E_{pulso}(s)=E_{esc}(s)\left(1-e^{-Ts}\right)
+$$
+
+Esto permite entender el tercer escenario: primero aparece la respuesta al escalón de subida. Al terminar el pulso se suma la respuesta a otro escalón de signo contrario, aplicada sobre el estado que dejó la primera. **El retorno de la red no reinicia el estado del controlador ni la posición de la escobilla.**
+
+El valor final es:
+
+$$
+e_{ss,pulso}=\lim_{s\to0}-\frac{K_hK_{auto}d_0s^2(\tau_m s+1)\left(1-e^{-Ts}\right)}{P_{LC}(s)}=0
+$$
+
+**Resultado:** el error tiende a cero después de que la red volvió a su valor inicial y transcurrió la recuperación, bajo las mismas condiciones de estabilidad. No significa que haya permanecido en cero durante el pulso. Para este caso interesan especialmente el error durante la subida y el retorno, y la evolución hasta recuperar la condición inicial; esas curvas se calcularán al asignar parámetros en la simulación.
+
+### 4.8.8. Resultados y alcance
+
+| Ensayo | Entrada activa del modelo | Error estacionario ideal |
+| --- | --- | --- |
+| Escalón de referencia | $R(s)=r_0/s$ | $0$ |
+| Escalón de red | $V_{in}(s)=d_0/s$ | $0$ |
+| Rampa de red ideal | $V_{in}(s)=b/s^2$ | $0$ |
+| Pulso de red finito | $V_{in}(s)=d_0(1-e^{-Ts})/s$ | $0$, después del retorno |
+
+Estos resultados pertenecen al **modelo tipo 2 con PID completo**, con las hipótesis y condiciones de 4.8.3. El tipo se identificó mediante las constantes de error de 4.8.2, en acuerdo con los dos integradores del producto del lazo. Que estos cuatro ensayos tengan error final cero no implica que sus transitorios sean iguales; el pulso tampoco es una de las entradas usadas en el cuadro clásico para clasificar el tipo.
+
+La simulación se centrará en las tres perturbaciones de red, con consigna y carga fijas. Permitirá observar el error durante cada ensayo, no solamente su valor al terminar. No se calcula todavía un máximo error ni un tiempo de recuperación numérico, porque las ganancias y constantes de tiempo siguen sin valores asignados. La tolerancia comercial de ±2 % tampoco se reemplaza por una afirmación de error real nulo: el análisis describe el modelo académico, no una medición del PYSEL.
 
 ## Fuentes del desarrollo revisado
 
 1. **U.S. Department of Energy.** [DOE Fundamentals Handbook: Electrical Science, volumen 4, sección «Voltage Ratio», p. 5](https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL4.pdf). Relación ideal entre tensión y número de espiras.
 2. **Staco Energy Products.** [Variable Transformers: Product Design & Engineering Data](https://variac.com/staco/PDFCutSheets/VT%20designengine.pdf). Principio de selección mediante escobilla sobre el bobinado. No se atribuye su circuito al PYSEL.
-3. **Fusario, R. J.; Risk, M. R.; Crotti, P. S.; Bursztyn, A. P. M.; Civale, O. O.** *Teoría de Control para Informáticos*, CEIT, 2022. Páginas impresas: 57–59, lazo cerrado; 64–66, perturbaciones; 105–106, pasivación y entradas múltiples; 179–180, PID y figura 7.11. Sumar 21 para el contador del PDF aportado por el estudiante.
+3. **Fusario, R. J.; Risk, M. R.; Crotti, P. S.; Bursztyn, A. P. M.; Civale, O. O.** *Teoría de Control para Informáticos*, CEIT, 2022. Páginas impresas: 57–59, lazo cerrado; 64–66, perturbaciones; 105–106, pasivación y entradas múltiples; 138–142, valor final, tipo de sistema y error por perturbaciones; 179–180, PID y figura 7.11. Sumar 21 para el contador del PDF aportado por el estudiante.
 4. **PYSEL.** [Estabilizadores de línea: Modelo EK – Serie A](https://www.pysel.com.ar/informes/info_monofasicos_esp/estabilizador%2011kva.pdf), p. 2. Componentes y declaración P+D+I.
 
 **Atribución:** las fuentes respaldan los principios físicos y las herramientas de análisis. La estructura lineal adoptada, sus diagramas y las derivaciones específicas son elaboración para este trabajo; las funciones no están identificadas para el PYSEL.

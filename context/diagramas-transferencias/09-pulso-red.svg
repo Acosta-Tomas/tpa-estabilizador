@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360">
+<title>Pulso de tensión de red: una subida y un retorno</title>
+<rect width="1200" height="360" fill="white"/>
+<text x="30" y="33" fill="#27364b" font-family="Arial,sans-serif" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="middle">Pulso de tensión de red: una subida y un retorno</text>
+<polyline points="110,280 110,70" fill="none" stroke="#27364b" stroke-width="2.5"/>
+<polygon points="110.00,70.00 114.77,79.91 105.23,79.91" fill="#27364b"/>
+<polyline points="110,280 1150,280" fill="none" stroke="#27364b" stroke-width="2.5"/>
+<polygon points="1150.00,280.00 1140.09,284.77 1140.09,275.23" fill="#27364b"/>
+<text x="1180" y="280" fill="#27364b" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="middle">t</text>
+<text x="135" y="63" fill="#27364b" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="start" dominant-baseline="middle">Vin(t) [V]</text>
+<text x="67" y="125" fill="#27364b" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" dominant-baseline="middle">230</text>
+<text x="67" y="225" fill="#27364b" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" dominant-baseline="middle">220</text>
+<polyline points="103,125 117,125" fill="none" stroke="#27364b" stroke-width="2.5"/>
+<polyline points="103,225 117,225" fill="none" stroke="#27364b" stroke-width="2.5"/>
+<polyline points="145,225 360,225 360,125 800,125 800,225 1110,225" fill="none" stroke="#2456a6" stroke-width="2.5"/>
+<text x="580" y="94" fill="#2456a6" font-family="Arial,sans-serif" font-size="23" font-weight="400" text-anchor="middle" dominant-baseline="middle">230 V durante T</text>
+<text x="285" y="166" fill="#2456a6" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="middle">+10 V</text>
+<text x="880" y="166" fill="#2456a6" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="middle">−10 V</text>
+<polyline points="360,273 360,287" fill="none" stroke="#27364b" stroke-width="2.5"/>
+<polyline points="800,273 800,287" fill="none" stroke="#27364b" stroke-width="2.5"/>
+<text x="360" y="306" fill="#27364b" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="middle">0</text>
+<text x="800" y="306" fill="#27364b" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="middle">T</text>
+<text x="600" y="343" fill="#59697d" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="middle">La red vuelve a 220 V al terminar el pulso. La referencia permanece fija.</text>
+</svg>
