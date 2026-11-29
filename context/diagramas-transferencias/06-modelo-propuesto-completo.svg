@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="520" viewBox="0 0 1800 520">
+<title>Modelo propuesto: conversión de posición, sumador y proceso eléctrico</title>
+<rect width="1800" height="520" fill="white"/>
+<text x="30" y="33" fill="#27364b" font-family="Arial,sans-serif" font-size="26" font-weight="700" text-anchor="start" dominant-baseline="middle">Modelo propuesto: conversión de posición, sumador y proceso eléctrico</text>
+<rect x="900" y="85" width="720" height="280" stroke="#59697d" stroke-width="2" fill="#f8fafc"/>
+<text x="1260.0" y="109" fill="#59697d" font-family="Arial,sans-serif" font-size="20" font-weight="700" text-anchor="middle" dominant-baseline="middle">Autotransformador variable</text>
+<text x="80" y="270" fill="#27364b" font-family="Arial,sans-serif" font-size="26" font-weight="400" text-anchor="middle" dominant-baseline="middle">R(s)</text>
+<polyline points="125,270 147,270" fill="none" stroke="#27364b" stroke-width="2.5"/>
+<polygon points="147.00,270.00 137.09,274.77 137.09,265.23" fill="#27364b"/>
+<circle cx="170" cy="270" r="23" fill="white" stroke="#27364b" stroke-width="2"/>
+<text x="170" y="270" fill="#27364b" font-family="Arial,sans-serif" font-size="27" font-weight="400" text-anchor="middle" dominant-baseline="middle">Σ</text>
+<text x="139" y="244" fill="#27364b" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="middle">+</text>
+<text x="195" y="306" fill="#2456a6" font-family="Arial,sans-serif" font-size="27" font-weight="400" text-anchor="middle" dominant-baseline="middle">−</text>
+<polyline points="193,270 260,270" fill="none" stroke="#27364b" stroke-width="2.5"/>
+<polygon points="260.00,270.00 250.09,274.77 250.09,265.23" fill="#27364b"/>
+<text x="225" y="239" fill="#27364b" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="middle">E(s)</text>
+<rect x="260" y="226" width="150" height="88" stroke="#27364b" stroke-width="2" fill="white"/>
+<text x="335.0" y="251" fill="#59697d" font-family="Arial,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="middle">Controlador PID</text>
+<text x="335.0" y="285" fill="#27364b" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" dominant-baseline="middle">C(s)</text>
+<polyline points="410,270 470,270" fill="none" stroke="#27364b" stroke-width="2.5"/>
+<polygon points="470.00,270.00 460.09,274.77 460.09,265.23" fill="#27364b"/>
+<text x="440" y="239" fill="#27364b" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="middle">U(s)</text>
+<rect x="470" y="226" width="150" height="88" stroke="#27364b" stroke-width="2" fill="white"/>
+<text x="545.0" y="243" fill="#59697d" font-family="Arial,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="middle">Etapa de</text>
+<text x="545.0" y="262" fill="#59697d" font-family="Arial,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="middle">accionamiento</text>
+<text x="545.0" y="292" fill="#27364b" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" dominant-baseline="middle">Ga(s)</text>
+<polyline points="620,270 680,270" fill="none" stroke="#27364b" stroke-width="2.5"/>
+<polygon points="680.00,270.00 670.09,274.77 670.09,265.23" fill="#27364b"/>
+<text x="650" y="239" fill="#27364b" font-family="Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle" dominant-baseline="middle">A(s)</text>
+<rect x="680" y="226" width="160" height="88" stroke="#27364b" stroke-width="2" fill="white"/>
+<text x="760.0" y="243" fill="#59697d" font-family="Arial,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="middle">Servomotor</text>
+<text x="760.0" y="262" fill="#59697d" font-family="Arial,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="middle">y escobilla</text>
+<text x="760.0" y="292" fill="#27364b" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" dominant-baseline="middle">Gm(s)</text>
+<polyline points="840,270 940,270" fill="none" stroke="#27364b" stroke-width="2.5"/>
+<polygon points="940.00,270.00 930.09,274.77 930.09,265.23" fill="#27364b"/>
+<text x="888" y="239" fill="#27364b" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="middle">X(s)</text>
+<rect x="940" y="226" width="190" height="88" stroke="#2456a6" stroke-width="2" fill="white"/>
+<text x="1035.0" y="251" fill="#59697d" font-family="Arial,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="middle">Posición → tensión</text>
+<text x="1035.0" y="285" fill="#2456a6" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" dominant-baseline="middle">Gpos(s)</text>
+<polyline points="1130,270 1237,270" fill="none" stroke="#2456a6" stroke-width="2.5"/>
+<polygon points="1237.00,270.00 1227.09,274.77 1227.09,265.23" fill="#2456a6"/>
+<circle cx="1260" cy="270" r="23" fill="white" stroke="#27364b" stroke-width="2"/>
+<text x="1260" y="270" fill="#27364b" font-family="Arial,sans-serif" font-size="27" font-weight="400" text-anchor="middle" dominant-baseline="middle">Σ</text>
+<text x="1185" y="239" fill="#2456a6" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="middle">Vc(s)</text>
+<text x="1224" y="244" fill="#2456a6" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="middle">+</text>
+<text x="795" y="155" fill="#a45b09" font-family="Arial,sans-serif" font-size="26" font-weight="400" text-anchor="middle" dominant-baseline="middle">Vin(s)</text>
+<polyline points="855,155 1260,155 1260,247" fill="none" stroke="#a45b09" stroke-width="2.5"/>
+<polygon points="1260.00,247.00 1255.23,237.09 1264.77,237.09" fill="#a45b09"/>
+<text x="1285" y="232" fill="#a45b09" font-family="Arial,sans-serif" font-size="24" font-weight="400" text-anchor="middle" dominant-baseline="middle">+</text>
+<polyline points="1283,270 1370,270" fill="none" stroke="#27364b" stroke-width="2.5"/>
+<polygon points="1370.00,270.00 1360.09,274.77 1360.09,265.23" fill="#27364b"/>
+<rect x="1370" y="226" width="200" height="88" stroke="#27364b" stroke-width="2" fill="white"/>
+<text x="1470.0" y="251" fill="#59697d" font-family="Arial,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="middle">Proceso eléctrico</text>
+<text x="1470.0" y="285" fill="#27364b" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" dominant-baseline="middle">Gauto(s)</text>
+<polyline points="1570,270 1760,270" fill="none" stroke="#27364b" stroke-width="2.5"/>
+<polygon points="1760.00,270.00 1750.09,274.77 1750.09,265.23" fill="#27364b"/>
+<text x="1730" y="234" fill="#27364b" font-family="Arial,sans-serif" font-size="27" font-weight="400" text-anchor="middle" dominant-baseline="middle">Y(s)</text>
+<circle cx="1680" cy="270" r="4" fill="#2456a6"/>
+<polyline points="1680,270 1680,434 1030,434" fill="none" stroke="#2456a6" stroke-width="2.5"/>
+<polygon points="1030.00,434.00 1039.91,429.23 1039.91,438.77" fill="#2456a6"/>
+<rect x="850" y="390" width="180" height="88" stroke="#2456a6" stroke-width="2" fill="white"/>
+<text x="940.0" y="415" fill="#59697d" font-family="Arial,sans-serif" font-size="18" font-weight="400" text-anchor="middle" dominant-baseline="middle">Medición de tensión</text>
+<text x="940.0" y="449" fill="#2456a6" font-family="Arial,sans-serif" font-size="25" font-weight="400" text-anchor="middle" dominant-baseline="middle">H(s)</text>
+<polyline points="850,434 170,434 170,293" fill="none" stroke="#2456a6" stroke-width="2.5"/>
+<polygon points="170.00,293.00 174.77,302.91 165.23,302.91" fill="#2456a6"/>
+<text x="490" y="405" fill="#2456a6" font-family="Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle" dominant-baseline="middle">H(s) · Y(s)</text>
+<text x="900" y="501" fill="#59697d" font-family="Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle" dominant-baseline="middle">Modelo lineal propuesto para el análisis; funciones y parámetros aún sin identificar.</text>
+</svg>

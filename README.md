@@ -81,3 +81,20 @@ npm run preview
 El resultado estático queda en `dist/`. El soporte de ecuaciones usa `@astrojs/markdown-remark`, `remark-math`, `rehype-katex` y KaTeX; se procesa durante la construcción. El contenido no depende de un servicio remoto para dibujar fórmulas.
 
 La navegación usa el `BASE_URL` de Astro. Para GitHub Pages todavía falta configurar `site`/`base` y preparar el despliegue.
+
+
+## Ver la revisión con fórmulas
+
+El archivo de edición es `context/correcciones-documento-tp.md`. Los signos `$` y `$$` son delimitadores matemáticos de Markdown; para leer las ecuaciones renderizadas se puede generar una vista HTML:
+
+```sh
+npm run vista:tp
+```
+
+Se crea `.preview/revision-tp.html`, con fórmulas, fuentes y diagramas incluidos. Se puede abrir en un navegador o compartir como un solo archivo. La vista omite las observaciones históricas plegadas del Markdown y conserva el desarrollo actual. Para verla mediante un servidor local que lee el Markdown al recargar:
+
+```sh
+npm run vista:tp -- --serve
+```
+
+Abrir `http://localhost:4371/revision-tp.html`. Los diagramas se pueden ampliar. El HTML es una salida generada: las modificaciones se hacen en el Markdown y después se vuelve a generar la vista. Para leer el archivo generado no hace falta dejar ningún servidor activo. El traspaso a Google Docs y la diferencia entre la propuesta y el informe web están explicados en [la guía de carga del TP](context/como-cargar-el-tp.md).

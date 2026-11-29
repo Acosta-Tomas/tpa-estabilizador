@@ -1,9 +1,279 @@
-# Correcciones propuestas para el documento del TP
+# Correcciones y desarrollo propuesto para el TP
 
-Para comparar con la versión actual de Google Docs. Estas observaciones se basan en el Markdown que está en `src/content/tp.md`; el documento de Docs puede tener cambios posteriores. No aplicar una corrección si ya está resuelta allí. Google Docs continúa siendo la fuente principal del informe.
+**Trabajo de referencia:** ESTABILIZADOR DE TENSIÓN PARA CUATRO XEROX WORKCENTRE 7655.
 
-El objetivo es que el documento explique y fundamente el modelo, mientras la web permita ejecutar casos simples y observar sus resultados.
+**Revisión actual: 29/11/2026.** Este es el archivo de trabajo del repositorio. El desarrollo siguiente usa la estructura acordada: conversión de posición a tensión equivalente, sumador y proceso eléctrico posterior. Las funciones permanecen desconocidas. Google Docs continúa siendo el documento de entrega del equipo.
 
+## Cambios que se propone incorporar al informe
+
+- Presentar el modelo del autotransformador como una hipótesis explícita para el análisis lineal.
+- Conservar separados controlador, accionamiento, servomotor con escobilla, conversión de posición, proceso eléctrico y medición.
+- Reunir en un apartado el diagrama completo, los dos casos redibujados al pasivar, sus transferencias y la salida conjunta.
+- Desarrollar el PID paralelo al final de ese apartado, identificándolo como una representación adoptada.
+- Revisar después el análisis del error. Las funciones concretas y los valores para simular se tratarán en la sección de simulación.
+
+## 9. Desarrollo revisado para incorporar al TP
+
+La numeración 4.7 de los subtítulos siguientes corresponde a su ubicación propuesta en el informe.
+
+### 4.7.1. Modelo adoptado y alcance
+
+Para estudiar el lazo se adopta un modelo lineal alrededor de una condición de funcionamiento, con carga fija y condiciones iniciales nulas para las señales del análisis. El autotransformador se representa mediante una conversión de posición a tensión equivalente, un sumador y un proceso eléctrico posterior.
+
+Esta estructura permite aplicar las herramientas de diagramas de bloques y pasivación. Es una hipótesis matemática del trabajo; no se presenta como un esquema interno identificado del PYSEL. La versión anterior del TP también está bajo revisión y no se utiliza como fuente técnica para validar esa estructura.
+
+En un autotransformador variable, la posición de la escobilla determina una toma del bobinado. En el modelo ideal, la relación de espiras determina la relación entre tensiones. Estos principios físicos están respaldados por las referencias [1] y [2]. La separación en los bloques lineales de este análisis es una decisión del modelo académico.
+
+No se asignan todavía formas particulares ni valores a las funciones del accionamiento, del motor o del proceso eléctrico. Tampoco se supone que el fabricante permita modificarlas.
+
+### 4.7.2. Diagrama completo y definición de bloques
+
+![Diagrama completo del modelo adoptado](diagramas-transferencias/06-modelo-propuesto-completo.png)
+
+**Figura 1.** Lazo de realimentación negativa. La conversión de posición, el sumador y el proceso eléctrico se incluyen dentro del modelo del autotransformador. La salida medida se realimenta por debajo del trayecto directo.
+
+| Bloque | Entrada y salida | Significado en el modelo |
+| --- | --- | --- |
+| $C(s)$ | $E(s)\rightarrow U(s)$ | Controlador, desarrollado como PID al final del apartado. |
+| $G_a(s)$ | $U(s)\rightarrow A(s)$ | Etapa de accionamiento. |
+| $G_m(s)$ | $A(s)\rightarrow X(s)$ | Servomotor y escobilla; su salida es posición. |
+| $G_{pos}(s)$ | $X(s)\rightarrow V_c(s)$ | Conversión del efecto de la posición en una tensión equivalente. |
+| $G_{auto}(s)$ | Salida del sumador $\rightarrow Y(s)$ | Proceso eléctrico posterior al sumador. |
+| $H(s)$ | $Y(s)\rightarrow H(s)Y(s)$ | Medición y realimentación. |
+
+**Señales del dibujo original.** La referencia $\varphi_i(t)$ y la salida $\varphi_o(t)=V_{out}(t)$ del diagrama funcional se identifican como $R(s)$ y $Y(s)$ en el análisis de transferencias, siguiendo el apartado de Laplace del TP. Se conservan también $e(t)$, $u(t)$ y $x(t)$ como $E(s)$, $U(s)$ y $X(s)$ en ese análisis. La señal medida $v_m(t)$ corresponde a la señal de realimentación representada mediante $H(s)Y(s)$ en el modelo.
+
+**Notación del TP.** Se conservan $C(s)$ para el controlador, $G(s)$ para la planta completa desde la orden $U(s)$ hasta la salida, con alimentación pasivada, y $H(s)$ para la medición. Para mostrar el interior de la planta se utilizan nombres auxiliares:
+
+$$
+G(s)=G_a(s)G_m(s)G_{pos}(s)G_{auto}(s)
+$$
+
+Los componentes siguen separados en los dibujos. Esta igualdad solo permite escribir los resultados finales con la notación del TP. $G_{auto}(s)$ identifica el proceso posterior al sumador, necesario para distinguir el recorrido de la alimentación del recorrido completo de control.
+
+$G_{pos}(s)$ se expresa en voltios por unidad de posición. Su salida $V_c(s)$ y la entrada de alimentación tienen unidades compatibles para sumarse. $G_{auto}(s)$ relaciona una entrada de tensión con la tensión de salida. La conversión de posición a tensión es una representación de señales; no implica una fuente que transforme la energía mecánica del motor en la energía eléctrica entregada a la carga.
+
+La tensión física de alimentación es $V_{in}(t)=220+d(t)$. Para las transferencias, $R(s)$, $V_{in}(s)$ y $Y(s)$ nombran las señales del modelo lineal alrededor de la condición de funcionamiento. **Pasivar una entrada de ese modelo significa mantener fija la magnitud física correspondiente:** referencia en 220 V o red en su condición nominal. No significa apagar el equipo.
+
+### 4.7.3. Ecuaciones del lazo
+
+El comparador obtiene el error:
+
+$$
+E(s)=R(s)-H(s)Y(s)
+$$
+
+Los bloques anteriores al sumador del autotransformador cumplen:
+
+$$
+U(s)=C(s)E(s),\qquad A(s)=G_a(s)U(s)
+$$
+
+$$
+X(s)=G_m(s)A(s),\qquad V_c(s)=G_{pos}(s)X(s)
+$$
+
+El proceso eléctrico recibe la suma de la alimentación y la señal equivalente de posición:
+
+$$
+Y(s)=G_{auto}(s)\left[V_{in}(s)+V_c(s)\right]
+$$
+
+Sustituyendo las relaciones de los bloques:
+
+$$
+Y(s)=G_{auto}(s)\left[
+V_{in}(s)+G_{pos}(s)G_m(s)G_a(s)C(s)\left(R(s)-H(s)Y(s)\right)
+\right]
+$$
+
+En los casos siguientes se mantiene una entrada activa por vez y se anula la otra, conservando todos los bloques y la realimentación. Es el procedimiento de pasivación para entradas múltiples del libro de la cátedra. [3, §5.4.5, pp. 105–106]
+
+### 4.7.4. Perturbación pasivada: transferencia referencia–salida
+
+Se pasiva la entrada de alimentación del modelo, $V_{in}(s)=0$. Se elimina esa rama. El sumador del autotransformador queda con una sola entrada y se sustituye por una conexión directa.
+
+![Perturbación pasivada y referencia activa](diagramas-transferencias/07-modelo-propuesto-referencia.png)
+
+**Figura 2.** Referencia a la izquierda y salida a la derecha. Los bloques del proceso permanecen separados; la realimentación negativa conserva $H(s)$.
+
+La trayectoria directa y la rama de retorno son, respectivamente:
+
+$$
+\text{Directa: }C(s)G_a(s)G_m(s)G_{pos}(s)G_{auto}(s)
+\qquad\text{Retorno: }H(s)
+$$
+
+Aplicando las ecuaciones del diagrama:
+
+$$
+Y(s)=C(s)G_a(s)G_m(s)G_{pos}(s)G_{auto}(s)
+\left[R(s)-H(s)Y(s)\right]
+$$
+
+Se reúnen a la izquierda los términos que contienen $Y(s)$:
+
+$$
+Y(s)\left[1+C(s)G_a(s)G_m(s)G_{pos}(s)G_{auto}(s)H(s)\right]
+=C(s)G_a(s)G_m(s)G_{pos}(s)G_{auto}(s)R(s)
+$$
+
+La transferencia global referencia–salida es:
+
+$$
+\boxed{
+T_R(s)=\left.\frac{Y(s)}{R(s)}\right|_{V_{in}(s)=0}
+=\frac{C(s)G(s)}{1+C(s)G(s)H(s)}
+}
+$$
+
+El resultado coincide con la expresión de realimentación negativa: trayectoria directa dividida por uno más el producto de la trayectoria directa y el retorno. [3, §3.5, pp. 57–59]
+
+Esta transferencia describe la relación dinámica referencia–salida con la red mantenida fija. Todavía no se elige una entrada escalón, rampa u otra forma temporal, ni se calcula un régimen estacionario.
+
+### 4.7.5. Referencia pasivada: transferencia alimentación–salida
+
+Se pasiva la referencia, $R(s)=0$. El comparador entrega $E(s)=-H(s)Y(s)$. Se elimina la rama de referencia y se redibuja el lazo con la alimentación a la izquierda.
+
+![Referencia pasivada y alimentación activa](diagramas-transferencias/08-modelo-propuesto-alimentacion.png)
+
+**Figura 3.** La trayectoria directa contiene el proceso eléctrico $G_{auto}(s)$. El retorno contiene medición, controlador, accionamiento, servomotor y conversión de posición. El signo negativo del comparador se concentra en la llegada al sumador del diagrama equivalente.
+
+Los bloques conservan su función, aunque algunos aparezcan ahora en la rama inferior. La reorganización es algebraica y no representa un cambio de las conexiones físicas del equipo. No se mantienen los nombres de las señales intermedias en esa rama porque el signo negativo se ha trasladado al sumador.
+
+La trayectoria directa y la rama de retorno son:
+
+$$
+\text{Directa: }G_{auto}(s)
+\qquad\text{Retorno: }H(s)C(s)G_a(s)G_m(s)G_{pos}(s)
+$$
+
+La ecuación de salida es:
+
+$$
+Y(s)=G_{auto}(s)\left[
+V_{in}(s)-G_{pos}(s)G_m(s)G_a(s)C(s)H(s)Y(s)
+\right]
+$$
+
+Reuniendo los términos que contienen la salida:
+
+$$
+Y(s)\left[1+C(s)G_a(s)G_m(s)G_{pos}(s)G_{auto}(s)H(s)\right]
+=G_{auto}(s)V_{in}(s)
+$$
+
+Se obtiene:
+
+$$
+\boxed{
+T_{in}(s)=\left.\frac{Y(s)}{V_{in}(s)}\right|_{R(s)=0}
+=\frac{G_{auto}(s)}{1+C(s)G(s)H(s)}
+}
+$$
+
+Esta es la transferencia que describe el efecto de la alimentación sobre la salida con la consigna física mantenida fija. Incluye el efecto de la realimentación y de todos los bloques del lazo. [3, §3.7.2 y §5.4.5]
+
+### 4.7.6. Salida considerando ambas entradas
+
+En el modelo lineal se aplica superposición: se suman las salidas calculadas con cada entrada activa por separado. [3, §5.4.5, pp. 105–106]
+
+$$
+Y_R(s)=T_R(s)R(s),\qquad
+Y_{in}(s)=T_{in}(s)V_{in}(s)
+$$
+
+Por lo tanto:
+
+$$
+Y(s)=Y_R(s)+Y_{in}(s)=T_R(s)R(s)+T_{in}(s)V_{in}(s)
+$$
+
+Sustituyendo las transferencias:
+
+$$
+Y(s)=
+\frac{C(s)G_a(s)G_m(s)G_{pos}(s)G_{auto}(s)}
+{1+C(s)G_a(s)G_m(s)G_{pos}(s)G_{auto}(s)H(s)}R(s)
++\frac{G_{auto}(s)}
+{1+C(s)G_a(s)G_m(s)G_{pos}(s)G_{auto}(s)H(s)}V_{in}(s)
+$$
+
+Como tienen el mismo denominador:
+
+$$
+\boxed{
+Y(s)=\frac{C(s)G(s)R(s)+G_{auto}(s)V_{in}(s)}
+{1+C(s)G(s)H(s)}
+}
+$$
+
+Los numeradores son distintos por el recorrido de cada entrada; el denominador es común porque se analiza el mismo lazo. Cada transferencia se multiplica por su entrada antes de sumar las respuestas. La referencia continúa siendo la consigna y la alimentación es la entrada externa cuyo efecto se estudia como perturbación.
+
+Se conserva $H(s)$ explícita. No hace falta transformar el sistema a realimentación unitaria para obtener estas expresiones.
+
+### 4.7.7. Representación del PID y sustitución en la salida
+
+PYSEL declara control de lazo cerrado P+D+I, pero su ficha no determina si la estructura interna es paralela o de otro tipo. [4, p. 2] Para el modelo académico se adopta el PID paralelo de la figura 7.11 del libro de la cátedra: las tres acciones reciben el mismo error y sus salidas se suman. [3, §7.3.6, pp. 179–180]
+
+![Controlador PID paralelo adoptado](diagramas-transferencias/04-pid-paralelo.png)
+
+**Figura 4.** Representación interna adoptada para $C(s)$. Se mantienen las ganancias $K_p$, $K_i$ y $K_d$, equivalentes a $G_p$, $G_i$ y $G_d$ en la notación del libro.
+
+Las salidas de las tres acciones son:
+
+$$
+U_P(s)=K_pE(s),\qquad
+U_I(s)=\frac{K_i}{s}E(s),\qquad
+U_D(s)=K_dsE(s)
+$$
+
+La salida del controlador es:
+
+$$
+U(s)=U_P(s)+U_I(s)+U_D(s)
+=\left(K_p+\frac{K_i}{s}+K_ds\right)E(s)
+$$
+
+Por lo tanto:
+
+$$
+\boxed{C(s)=\frac{U(s)}{E(s)}=K_p+\frac{K_i}{s}+K_ds}
+$$
+
+Sustituyendo en la salida conjunta:
+
+$$
+\boxed{
+Y(s)=\frac{
+\left(K_p+\frac{K_i}{s}+K_ds\right)G(s)R(s)+G_{auto}(s)V_{in}(s)
+}{1+\left(K_p+\frac{K_i}{s}+K_ds\right)G(s)H(s)}
+}
+$$
+
+El mismo controlador interviene en el seguimiento de referencia y en la respuesta frente a la alimentación. Las funciones y ganancias permanecen simbólicas. Las formas particulares y los valores necesarios para calcular curvas se justificarán en el apartado de simulación.
+
+## Próximo apartado: análisis del error
+
+El análisis del error queda pendiente de discusión. Se partirá de la ecuación del comparador y de las transferencias obtenidas. Todavía no se fijan entradas de prueba ni se calculan errores estacionarios para este modelo.
+
+## Fuentes del desarrollo revisado
+
+1. **U.S. Department of Energy.** [DOE Fundamentals Handbook: Electrical Science, volumen 4, sección «Voltage Ratio», p. 5](https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL4.pdf). Relación ideal entre tensión y número de espiras.
+2. **Staco Energy Products.** [Variable Transformers: Product Design & Engineering Data](https://variac.com/staco/PDFCutSheets/VT%20designengine.pdf). Principio de selección mediante escobilla sobre el bobinado. No se atribuye su circuito al PYSEL.
+3. **Fusario, R. J.; Risk, M. R.; Crotti, P. S.; Bursztyn, A. P. M.; Civale, O. O.** *Teoría de Control para Informáticos*, CEIT, 2022. Páginas impresas: 57–59, lazo cerrado; 64–66, perturbaciones; 105–106, pasivación y entradas múltiples; 179–180, PID y figura 7.11. Sumar 21 para el contador del PDF aportado por el estudiante.
+4. **PYSEL.** [Estabilizadores de línea: Modelo EK – Serie A](https://www.pysel.com.ar/informes/info_monofasicos_esp/estabilizador%2011kva.pdf), p. 2. Componentes y declaración P+D+I.
+
+**Atribución:** las fuentes respaldan los principios físicos y las herramientas de análisis. La estructura lineal adoptada, sus diagramas y las derivaciones específicas son elaboración para este trabajo; las funciones no están identificadas para el PYSEL.
+
+## Antecedentes de la revisión
+
+<details>
+<summary>Observaciones anteriores sobre el TP y la simulación</summary>
+
+Estas notas se conservan como antecedentes. Incluyen otro modelo y parámetros de la simulación anterior. Deben contrastarse nuevamente antes de incorporarlas al informe; no sustituyen el desarrollo revisado que aparece arriba.
+
+<!-- legacy-review:start -->
 ## 1. Base teórica y terminología
 
 Usar como fuente principal **Fusario, R.; Risk, M.; Crotti, P.; Bursztyn, A.; Civale, O. (2022). Teoría de Control para Informáticos. CEIT.** El ejemplar de la cátedra fue consultado. Las referencias siguientes usan la numeración impresa, que está 21 páginas por detrás del contador del PDF.
@@ -142,3 +412,6 @@ El margen nominal de potencia permite justificar preliminarmente el tamaño del 
 - Fuji Electric: complemento de arquitectura servocontrolada general; no trasladar sus componentes ni tiempos al PYSEL sin evidencia.
 
 Las ecuaciones de la planta, las hipótesis internas y la parametrización de la simulación son elaboración del modelo académico. Deben identificarse como tales aunque su tratamiento use herramientas explicadas en el libro.
+<!-- legacy-review:end -->
+
+</details>

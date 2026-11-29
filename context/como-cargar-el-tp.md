@@ -6,9 +6,31 @@ El contenido de la página inicial sale de **un único archivo**:
 src/content/tp.md
 ```
 
-El compañero que prepara el informe debe abrir ese archivo desde la raíz del repositorio, reemplazar el aviso pendiente por el documento en Markdown y guardar. El archivo está reservado para el informe que aporta el equipo. No hace falta editar las páginas `.astro`, agregar frontmatter YAML ni tocar la navegación.
+Cuando el informe de Google Docs esté listo, el equipo exporta su versión en Markdown y adapta ese contenido en `src/content/tp.md`. Este archivo ya contiene una versión del informe y debe actualizarse con cuidado. No hace falta editar las páginas `.astro`, agregar frontmatter YAML ni tocar la navegación.
 
 Con `npm run dev` iniciado, la página se actualiza al guardar. Para una publicación estática hay que volver a generar y desplegar el sitio; editar el archivo local no actualiza automáticamente GitHub Pages.
+
+## Qué archivo se edita y cuál se genera
+
+| Material | Función |
+| --- | --- |
+| Informe de Google Docs | Documento principal que el equipo revisa y entrega. |
+| `context/correcciones-documento-tp.md` | Propuesta de correcciones y desarrollo de transferencias; no es el informe completo. |
+| `.preview/revision-tp.html` | Vista generada de esa misma propuesta, con ecuaciones y diagramas. Se lee o comparte, pero se edita el Markdown de origen. |
+| `src/content/tp.md` | Versión del informe que muestra la página principal de la web. No se actualiza automáticamente cuando se modifica la propuesta. |
+
+No hay un segundo Markdown especial para renderizar. Los delimitadores `$` y `$$` forman parte de la sintaxis del mismo archivo editable. El generador los convierte en fórmulas visibles dentro del HTML.
+
+## Cómo llevar esta revisión a Google Docs
+
+1. Generar la vista con `npm run vista:tp` y abrir `.preview/revision-tp.html` en un navegador. El HTML incluye sus imágenes y fuentes, por lo que se puede leer sin un servidor. Usarlo como referencia visual.
+2. En el Markdown, seleccionar los apartados **4.7.1 a 4.7.7** que se incorporarán al informe y agregar las fuentes correspondientes a su bibliografía. No copiar las instrucciones de trabajo ni los antecedentes plegados como si fueran parte de la entrega.
+3. Para el texto y los títulos, copiar el contenido Markdown y usar **Pegar desde Markdown** en el documento de Google Docs. Google documenta esa opción de pegado. [Ayuda de Google](https://support.google.com/docs/answer/12014036?hl=es).
+4. Insertar las figuras desde los PNG de `context/diagramas-transferencias/`: `06-modelo-propuesto-completo.png`, `07-modelo-propuesto-referencia.png`, `08-modelo-propuesto-alimentacion.png` y `04-pid-paralelo.png`. Las rutas relativas del repositorio no incorporan por sí solas esos archivos a un Google Doc.
+5. Revisar las ecuaciones por separado. No se ha verificado que el pegado Markdown convierta nuestras expresiones LaTeX en ecuaciones nativas de Docs, y copiar el HTML tampoco garantiza esa conversión. Para ecuaciones editables, usar **Insertar → Símbolos → Ecuación** y reconstruirlas con el editor, tomando el HTML como referencia. Google documenta el editor y sus atajos. [Ayuda de ecuaciones](https://support.google.com/docs/answer/160749?hl=es). Si se busca una conversión automática completa, queda pendiente preparar y verificar una exportación de documento; no se incluye en este flujo.
+6. Comparar nombres, signos, denominadores, subíndices, numeración de figuras y fuentes con la vista HTML. El análisis del error continúa pendiente de discusión; no debe darse por terminado ni copiarse automáticamente desde los antecedentes.
+
+Una vez cerrado el contenido en Google Docs, actualizar la copia web de `src/content/tp.md` y revisar su renderizado. No hay sincronización automática entre Docs y el repositorio.
 
 ## Encabezados e índice
 
@@ -54,7 +76,7 @@ Para varias líneas:
 $$
 \begin{aligned}
 E(s) &= R(s) - H(s)Y(s) \\
-Y(s) &= G(s)C(s)E(s) + k_0 D(s)
+Y(s) &= G_{auto}(s)\left[V_{in}(s)+G_{pos}(s)X(s)\right]
 \end{aligned}
 $$
 ```
