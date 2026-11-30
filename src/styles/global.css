@@ -53,7 +53,6 @@
 .document img { height: auto; max-width: 100%; border-radius: 0.75rem; }
 .document .katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 0.5rem 0; }
 .document .katex { font-size: 1.1em; overflow-wrap: normal; }
-.diagram-scroll { background-image: radial-gradient(#e2e8f0 0.8px, transparent 0.8px); background-size: 16px 16px; }
 
 @media print {
   body { background: white; }

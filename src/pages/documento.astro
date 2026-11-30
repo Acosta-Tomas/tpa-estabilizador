@@ -2,39 +2,70 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Content, getHeadings } from '../content/tp.md';
 
-const headings = getHeadings().filter(({ depth }) => depth >= 1 && depth <= 3);
+const headings = getHeadings().slice(1).filter(({ depth, text }) => depth >= 1 && depth <= 3 && text !== 'Índice');
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
-<BaseLayout title="Trabajo práctico">
-  <header class="mb-10 max-w-3xl">
-    <a href={import.meta.env.BASE_URL.replace(/\/?$/, '/')} class="mb-6 inline-flex rounded text-sm font-medium text-blue-700 hover:underline">Volver a la simulación</a>
-    <p class="mb-3 text-sm font-semibold tracking-wide text-blue-700">TEORÍA DE CONTROL</p>
-    <h1 class="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">Estabilización de tensión</h1>
-    <p class="mt-4 text-lg leading-8 text-slate-600">Análisis de un estabilizador monofásico y del lazo que regula la tensión entregada a la carga.</p>
-    <div class="mt-5 flex flex-wrap gap-2 text-sm font-medium text-slate-600">
-      <span class="rounded-md border border-slate-200 bg-white px-3 py-1">220 V CA</span>
-      <span class="rounded-md border border-slate-200 bg-white px-3 py-1">11 kVA · 50 A</span>
-      <span class="rounded-md border border-blue-100 bg-blue-50 px-3 py-1 text-blue-700">Realimentación negativa</span>
-    </div>
-  </header>
+<BaseLayout title="Trabajo práctico" compact>
+  <div data-document-page class="document-layout grid items-start gap-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8">
+    <dialog id="indice-documento" data-document-outline open aria-labelledby="indice-titulo" class="document-outline">
+      <div class="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 px-4 py-4">
+        <h2 id="indice-titulo" class="text-sm font-semibold text-slate-950">Índice del documento</h2>
+        <button type="button" data-close-outline aria-label="Cerrar índice" class="flex size-8 shrink-0 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 lg:hidden">
+          <svg viewBox="0 0 24 24" class="size-5" fill="none" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+        </button>
+      </div>
+      <nav class="min-h-0 overflow-y-auto overscroll-contain p-3" aria-label="Secciones del trabajo práctico">
+        <ul class="space-y-0.5 text-sm">
+          {headings.map(({ depth, slug, text }) => (
+            <li>
+              <a href={`#${slug}`} class:list={['outline-link block rounded-md py-2 leading-5 text-slate-600 hover:bg-slate-100 hover:text-blue-700', depth >= 3 ? 'pl-6 pr-2' : depth === 2 ? 'pl-3 pr-2' : 'px-2 font-medium']}>{text}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </dialog>
 
-  <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-12">
-    <article class="document prose prose-slate min-w-0 max-w-none rounded-2xl border border-slate-200 bg-white px-6 py-3 sm:px-10 sm:py-6" aria-label="Documento del trabajo práctico">
-      <Content />
-    </article>
-    {headings.length > 0 && (
-      <aside class="order-first lg:order-last lg:sticky lg:top-28" aria-label="Índice del documento">
-        <nav class="rounded-xl border border-slate-200 bg-white p-5 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto" aria-labelledby="indice-titulo">
-          <h2 id="indice-titulo" class="mb-3 text-sm font-semibold text-slate-950">En esta página</h2>
-          <ul class="space-y-1 text-sm">
-            {headings.map(({ depth, slug, text }) => (
-              <li>
-                <a href={`#${slug}`} class:list={['block rounded-md py-2 leading-5 text-slate-600 hover:bg-slate-50 hover:text-blue-700', depth >= 3 ? 'pl-5 pr-2' : 'px-2']}>{text}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </aside>
-    )}
+    <div class="min-w-0">
+      <div class="document-mobile-bar sticky top-0 z-20 -mx-5 mb-5 flex items-center justify-between gap-3 border-b border-slate-200 bg-slate-50/95 px-5 py-3 backdrop-blur-sm sm:-mx-8 sm:px-8 lg:hidden">
+        <button type="button" data-open-outline aria-controls="indice-documento" aria-expanded="false" class="inline-flex h-8 items-center gap-2 rounded-md border border-slate-300 bg-white px-3 text-sm font-medium text-slate-700 hover:bg-slate-100">
+          <svg viewBox="0 0 24 24" class="size-4" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+          Índice
+        </button>
+        <a href={base} class="text-sm font-medium text-blue-700 hover:underline">Volver a la simulación</a>
+      </div>
+      <header class="mb-6">
+        <a href={base} class="mb-5 hidden rounded text-sm font-medium text-blue-700 hover:underline lg:inline-flex">Volver a la simulación</a>
+        <h1 class="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">Estabilización de tensión</h1>
+      </header>
+      <article class="document prose prose-slate min-w-0 max-w-none rounded-xl border border-slate-200 bg-white px-5 py-3 sm:px-8 sm:py-5" aria-label="Documento del trabajo práctico">
+        <Content />
+      </article>
+    </div>
   </div>
 </BaseLayout>
+
+<script>
+  import '../scripts/document-outline.js';
+</script>
+
+<style>
+  .document-outline {
+    position: fixed; inset: 0 auto 0 0; margin: 0; padding: 0;
+    width: min(21rem, calc(100vw - 2rem)); max-width: none;
+    height: 100dvh; max-height: none; overflow: hidden;
+    border: 0; border-right: 1px solid #e2e8f0; background: white; color: #334155;
+  }
+  .document-outline[open] { display: flex; flex-direction: column; }
+  .document-outline::backdrop { background: rgb(15 23 42 / 35%); }
+  .outline-link[aria-current="location"] { color: #1d4ed8; background: #eff6ff; }
+  @media (min-width: 1024px) {
+    .document-outline {
+      position: sticky; inset: 1.5rem auto auto; width: 100%; height: auto;
+      max-height: calc(100dvh - 3rem); border: 1px solid #e2e8f0; border-radius: .75rem;
+    }
+  }
+  @media (max-width: 1023px) {
+    .document-outline[open]:not(:modal) { display: none; }
+  }
+</style>

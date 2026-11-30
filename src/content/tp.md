@@ -1,48 +1,4 @@
-
-
 # **ESTABILIZADOR DE TENSIÓN PARA CUATRO XEROX WORKCENTRE 7655**
-
-|  |  |  |
-| :---- | :---: | :---: |
-| **Apellido**, Nombre | N° de Legajo | Correo institucional |
-| **Acosta**, Tomas | 156.050-5 | tomasacosta@frba.utn.edu.ar |
-| **Franchini**, Nicolás | 176.054-3 | nfranchini@frba.utn.edu.ar |
-
----
-
-**DOCENTE**: **Civale**, Omar
-
-| Fecha de entrega | Nota | Fecha de aprobación |
-| :---: | :---: | :---: |
-| 30/11/2026 |  |  |
-
-| Comentarios |
-| ----- |
-|  |
-
-# **Índice** {#índice}
-
-[**Índice	2**](#índice)
-
-[**1\. Pautas para el desarrollo del Trabajo Final de Tecnologías de Automatización	3**](#1.-pautas-para-el-desarrollo-del-trabajo-final-de-tecnologías-de-automatización)
-
-[1.1. Objeto de este documento	3](#1.1.-objeto-de-este-documento)
-
-[1.2. Propósito	3](#1.2.-propósito)
-
-[1.3. Objetivos Generales	3](#1.3.-objetivos-generales)
-
-[1.4. Pautas	4](#1.4.-pautas)
-
-[1.4.1. Desarrollo del trabajo	4](#1.4.1.-desarrollo-del-trabajo)
-
-[1.4.2. Composición del Trabajo de Investigación	4](#1.4.2.-composición-del-trabajo-de-investigación)
-
-[**2\. Introducción	7**](#2.-introducción)
-
-[**3\. Objetivos	8**](#3.-objetivos)
-
-[**4\. Alcance	9**](#4.-alcance)
 
 # **1\. Pautas para el desarrollo del Trabajo Final de Tecnologías de Automatización** {#1.-pautas-para-el-desarrollo-del-trabajo-final-de-tecnologías-de-automatización}
 
