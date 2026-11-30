@@ -2,8 +2,8 @@
 const { active = 'documento' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const links = [
-  { id: 'documento', label: 'Trabajo práctico', href: base },
-  { id: 'simulacion', label: 'Simulación', href: `${base}simulacion/` },
+  { id: 'simulacion', label: 'Simulación', href: base },
+  { id: 'documento', label: 'Trabajo práctico', href: `${base}documento/` },
 ];
 ---
 

@@ -1,0 +1,197 @@
+---
+const { voltage = 220, connected = false } = Astro.props;
+const actions = [
+  { key: 'p', name: 'Proporcional' },
+  { key: 'i', name: 'Integral' },
+  { key: 'd', name: 'Derivativa' },
+];
+const trials = [
+  { shape: 'step', name: 'escalón', amplitude: -30, duration: 0, durationMin: 0, durationMax: 0, durationStep: 0 },
+  { shape: 'ramp', name: 'rampa', amplitude: 10, duration: 3, durationMin: 1, durationMax: 10, durationStep: 1 },
+  { shape: 'pulse', name: 'pulso', amplitude: 10, duration: 1, durationMin: 0.5, durationMax: 3, durationStep: 0.5 },
+];
+const signed = value => value < 0 ? `−${Math.abs(value)}` : value > 0 ? `+${value}` : '0';
+const seconds = value => new Intl.NumberFormat('es-AR', { maximumFractionDigits: 1 }).format(value);
+---
+
+<section data-new-controls data-connected={String(connected)} data-voltage={voltage} aria-label="Controles de la simulación" class="flex min-h-0 flex-1 flex-col bg-white">
+  <div class="shrink-0 border-b border-amber-100 bg-amber-50/70 px-4 py-3">
+    <div class="flex items-baseline justify-between gap-3">
+      <span class="text-sm font-medium text-amber-900">Red actual</span>
+      <output data-current-mains-voltage class="text-2xl font-semibold tabular-nums tracking-tight text-amber-700">{voltage} V</output>
+    </div>
+    <p class="mt-1 text-sm text-amber-900">
+      <span>220 V nominales</span><span data-current-perturbation-sign>{voltage < 220 ? ' − ' : ' + '}</span><strong data-current-perturbation class="font-semibold tabular-nums">{Math.abs(voltage-220)} V</strong><span> de perturbación</span>
+    </p>
+    <div class="mt-3 flex items-baseline justify-between gap-3 border-t border-amber-200/60 pt-2 text-sm">
+      <span class="text-slate-600">Salida a la carga</span>
+      <output data-sidebar-output class="text-lg font-semibold tabular-nums text-blue-700">220,0 V</output>
+    </div>
+  </div>
+
+  <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+    <fieldset class="border-b border-slate-100 px-4 py-4">
+      <legend class="sr-only">Acciones del controlador</legend>
+      <h2 class="text-sm font-semibold text-slate-900">Controlador</h2>
+      <div class="mt-2 grid gap-1">
+        {actions.map(action => (
+          <label class="inline-flex h-8 cursor-pointer items-center gap-2 text-sm text-slate-700">
+            <input type="checkbox" checked data-control-action={action.key} class="size-4 cursor-pointer rounded accent-blue-700" />
+            <span>{action.name} <span class="text-slate-500">({action.key.toUpperCase()})</span></span>
+          </label>
+        ))}
+      </div>
+      <p class="mt-2 text-sm text-slate-500">Cambiar las acciones reinicia el ensayo.</p>
+    </fieldset>
+
+    <fieldset class="px-4 py-4">
+      <legend class="sr-only">Perturbaciones de red</legend>
+      <h2 class="text-sm font-semibold text-slate-900">Perturbaciones de red</h2>
+      <div class="mt-3 grid gap-4">
+        {trials.map(trial => (
+          <div data-trial-row data-trial-name={trial.name} data-duration-min={trial.durationMin} data-duration-max={trial.durationMax} role="group" aria-label={`Variación y duración para ${trial.name}`}>
+            <div class="mb-1 flex items-baseline justify-between gap-2 text-sm">
+              <span class="font-medium capitalize text-slate-700">{trial.name}</span>
+              <span class="text-slate-500">{trial.durationStep > 0 ? `${seconds(trial.durationMin)}–${seconds(trial.durationMax)} s` : 'Sostenido'}</span>
+            </div>
+            <div class="grid grid-cols-[7rem_5.5rem_minmax(0,1fr)] items-center gap-2">
+              <div class="inline-flex items-center">
+                <button type="button" data-adjust-amplitude="-5" aria-label={`Disminuir variación de ${trial.name} en 5 V`} title="Disminuir la variación en 5 V" class="flex h-8 w-6 shrink-0 items-center justify-center rounded-md text-lg text-slate-600 hover:bg-slate-100 disabled:cursor-not-allowed disabled:text-slate-300">−</button>
+                <output data-amplitude-value aria-label={`Variación preparada para ${trial.name}`} class="w-16 text-center text-sm font-medium tabular-nums text-slate-800">{signed(trial.amplitude)} V</output>
+                <button type="button" data-adjust-amplitude="5" aria-label={`Aumentar variación de ${trial.name} en 5 V`} title="Aumentar la variación en 5 V" class="flex h-8 w-6 shrink-0 items-center justify-center rounded-md text-lg text-slate-600 hover:bg-slate-100 disabled:cursor-not-allowed disabled:text-slate-300">+</button>
+              </div>
+              {trial.durationStep > 0 ? (
+                <div class="inline-flex items-center">
+                  <button type="button" data-adjust-duration={-trial.durationStep} aria-label={`Disminuir duración de ${trial.name} en ${seconds(trial.durationStep)} s`} class="flex h-8 w-6 shrink-0 items-center justify-center rounded-md text-lg text-slate-600 hover:bg-slate-100 disabled:cursor-not-allowed disabled:text-slate-300">−</button>
+                  <output data-duration-value aria-label={`Duración preparada para ${trial.name}`} class="w-10 text-center text-sm font-medium tabular-nums text-slate-800">{seconds(trial.duration)} s</output>
+                  <button type="button" data-adjust-duration={trial.durationStep} aria-label={`Aumentar duración de ${trial.name} en ${seconds(trial.durationStep)} s`} class="flex h-8 w-6 shrink-0 items-center justify-center rounded-md text-lg text-slate-600 hover:bg-slate-100 disabled:cursor-not-allowed disabled:text-slate-300">+</button>
+                </div>
+              ) : <span class="text-center text-sm text-slate-500">Se mantiene</span>}
+              <button type="button" data-perturbation={trial.shape} data-amplitude={trial.amplitude} data-duration={trial.duration} data-target-voltage={voltage+trial.amplitude} aria-label={`Aplicar ${trial.name}`} class="h-8 whitespace-nowrap rounded-md border border-blue-200 bg-blue-50/50 px-2 text-sm font-medium text-blue-800 hover:border-blue-400 hover:bg-blue-100 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400">Aplicar</button>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="mt-4 text-sm text-slate-500">Red permitida: 160–230 V.</p>
+    </fieldset>
+  </div>
+
+  <div class="shrink-0 border-t border-slate-200 bg-white px-4 py-3">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500">
+      <strong data-controller-label class="font-medium text-slate-800" aria-live="polite">PID completo</strong>
+      <span data-loop-type>Tipo 2</span>
+      <span data-live-time class="ml-auto tabular-nums text-slate-600" aria-label="Tiempo simulado">0,0 s</span>
+    </div>
+    <div class="mt-3 flex gap-2">
+      <button type="button" data-pause-experiment disabled class="h-8 rounded-md border border-slate-200 px-3 text-sm font-medium text-slate-500 hover:bg-slate-50 disabled:cursor-not-allowed disabled:text-slate-300" title="Pausar o continuar el ensayo">Pausar</button>
+      <button type="button" data-reset-controls class="h-8 rounded-md border border-slate-300 bg-white px-3 text-sm font-medium text-slate-700 hover:bg-slate-100">Reiniciar</button>
+    </div>
+  </div>
+</section>
+
+
+<script>
+  import {targetWithinRange,canAdjustAmplitude} from '../simulation/control-settings.js';
+  // Controles de la simulación. Ajustar prepara la siguiente prueba; Aplicar la ejecuta.
+  document.querySelectorAll('[data-new-controls]').forEach(root => {
+    const toggles = [...root.querySelectorAll('[data-control-action]')];
+    const label = root.querySelector('[data-controller-label]');
+    const names = { pid: 'PID completo', pi: 'PI', pd: 'PD', p: 'Solo P', i: 'Solo I', d: 'Solo D', id: 'I + D', '': 'Sin control' };
+    const signed = value => value < 0 ? `−${Math.abs(value)}` : value > 0 ? `+${value}` : '0';
+    const seconds = value => new Intl.NumberFormat('es-AR', { maximumFractionDigits: 1 }).format(value);
+    const announce = message => {
+      if (root.dataset.connected === 'true') return;
+      const output = document.querySelector('[data-controls-preview-status]');
+      if (output) output.textContent = message;
+    };
+    const voltage = () => Number(root.dataset.voltage);
+    const valid = amplitude => targetWithinRange(voltage(),amplitude);
+    const validDuration = (row, value) => Number.isFinite(value)
+      && value >= Number(row.dataset.durationMin) && value <= Number(row.dataset.durationMax);
+    function renderTrial(row) {
+      const apply = row.querySelector('[data-perturbation]');
+      const amplitude = Number(apply.dataset.amplitude);
+      const duration = Number(apply.dataset.duration);
+      const target = voltage() + amplitude;
+      row.querySelector('[data-amplitude-value]').textContent = `${signed(amplitude)} V`;
+      apply.dataset.targetVoltage = String(target);
+      apply.disabled = root.dataset.canApply === 'false' || amplitude === 0 || !valid(amplitude) || !validDuration(row, duration);
+      const end = apply.dataset.perturbation === 'pulse'
+        ? ` durante ${seconds(duration)} s y después retorna.`
+        : apply.dataset.perturbation === 'ramp' ? ` en ${seconds(duration)} s y se mantiene.` : ' y se mantiene.';
+      apply.title = amplitude === 0 ? 'Elegí una variación distinta de 0 V.' : `La red pasa de ${voltage()} a ${target} V${end}`;
+      row.querySelectorAll('[data-adjust-amplitude]').forEach(button => {
+        button.disabled = !canAdjustAmplitude(voltage(),amplitude,Number(button.dataset.adjustAmplitude));
+        button.title = button.disabled ? 'El cambio dejaría la red fuera del rango de 160–230 V.' : `${Number(button.dataset.adjustAmplitude) < 0 ? 'Disminuir' : 'Aumentar'} la variación en 5 V`;
+      });
+      const durationOutput = row.querySelector('[data-duration-value]');
+      if (durationOutput) durationOutput.textContent = `${seconds(duration)} s`;
+      row.querySelectorAll('[data-adjust-duration]').forEach(button => {
+        const next = Number((duration + Number(button.dataset.adjustDuration)).toFixed(2));
+        button.disabled = !validDuration(row, next);
+        button.title = button.disabled
+          ? `Duración permitida: ${seconds(Number(row.dataset.durationMin))}–${seconds(Number(row.dataset.durationMax))} s.`
+          : `${Number(button.dataset.adjustDuration) < 0 ? 'Disminuir' : 'Aumentar'} la duración en ${seconds(Math.abs(Number(button.dataset.adjustDuration)))} s.`;
+      });
+    }
+    function updateController() {
+      const enabled = toggles.filter(input => input.checked).map(input => input.dataset.controlAction).join('');
+      label.textContent = names[enabled];
+      root.dispatchEvent(new CustomEvent('controls:controller-change', { bubbles: true, detail: { enabled, reset: true } }));
+      announce(`Control elegido: ${names[enabled]}. Vista de controles, todavía sin cálculo.`);
+    }
+    toggles.forEach(toggle => toggle.addEventListener('change', updateController));
+    root.addEventListener('controls:state', event => {
+      const {snapshot:s,paused,busy,canApply} = event.detail;
+      const format = (value,digits=1) => new Intl.NumberFormat('es-AR',{maximumFractionDigits:digits,minimumFractionDigits:digits}).format(Math.abs(value)<.5*10**-digits?0:value);
+      root.dataset.voltage = String(s.input);
+      root.dataset.canApply = String(canApply);
+      root.querySelector('[data-current-mains-voltage]').textContent = `${format(s.input)} V`;
+      root.querySelector('[data-sidebar-output]').textContent = `${format(s.output)} V`;
+      const disturbance=s.input-220;
+      root.querySelector('[data-current-perturbation-sign]').textContent=disturbance<0?' − ':' + ';
+      root.querySelector('[data-current-perturbation]').textContent=`${format(Math.abs(disturbance))} V`;
+      root.querySelector('[data-live-time]').textContent=`${format(s.time)} s`;
+      root.querySelector('[data-loop-type]').textContent=s.analysis.type===null?'Sin lazo':`Tipo ${s.analysis.type}`;
+      const pause=root.querySelector('[data-pause-experiment]');
+      pause.disabled=!busy;
+      pause.textContent=paused?'Continuar':'Pausar';
+      root.querySelectorAll('[data-trial-row]').forEach(renderTrial);
+    });
+    root.querySelectorAll('[data-trial-row]').forEach(row => {
+      const apply = row.querySelector('[data-perturbation]');
+      row.querySelectorAll('[data-adjust-amplitude]').forEach(button => button.addEventListener('click', () => {
+        const next = Number(apply.dataset.amplitude) + Number(button.dataset.adjustAmplitude);
+        if (!canAdjustAmplitude(voltage(),Number(apply.dataset.amplitude),Number(button.dataset.adjustAmplitude))) return;
+        apply.dataset.amplitude = String(next);
+        renderTrial(row);
+        announce(next === 0
+          ? `${row.dataset.trialName}: elegí una variación distinta de 0 V para aplicar una perturbación.`
+          : `${row.dataset.trialName}: variación preparada de ${signed(next)} V. Usá Aplicar ${row.dataset.trialName}. Vista sin cálculo.`);
+      }));
+      row.querySelectorAll('[data-adjust-duration]').forEach(button => button.addEventListener('click', () => {
+        const next = Number((Number(apply.dataset.duration) + Number(button.dataset.adjustDuration)).toFixed(2));
+        if (!validDuration(row, next)) return;
+        apply.dataset.duration = String(next);
+        renderTrial(row);
+        announce(`${row.dataset.trialName}: duración preparada de ${seconds(next)} s. Usá Aplicar ${row.dataset.trialName}. Vista sin cálculo.`);
+      }));
+      apply.addEventListener('click', () => {
+        if (!valid(Number(apply.dataset.amplitude)) || !validDuration(row, Number(apply.dataset.duration)) || Number(apply.dataset.amplitude) === 0) return;
+        root.dispatchEvent(new CustomEvent('controls:perturbation-request', { bubbles: true, detail: {
+          shape: apply.dataset.perturbation,
+          amplitude: Number(apply.dataset.amplitude),
+          targetVoltage: Number(apply.dataset.targetVoltage),
+          duration: Number(apply.dataset.duration),
+        } }));
+        const duration = apply.dataset.perturbation === 'step' ? '' : `, ${seconds(Number(apply.dataset.duration))} s`;
+        announce(`${apply.textContent} (${signed(Number(apply.dataset.amplitude))} V${duration}): solicitud recibida. Esta vista todavía no ejecuta el cálculo del modelo.`);
+      });
+      renderTrial(row);
+    });
+    root.querySelector('[data-reset-controls]').addEventListener('click', () => {
+      root.dispatchEvent(new CustomEvent('controls:reset', { bubbles: true }));
+      announce('Vista de controles reiniciada, sin cálculo del modelo. Se conservan las acciones y variaciones elegidas.');
+    });
+  });
+</script>

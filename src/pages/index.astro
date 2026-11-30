@@ -1,39 +1,99 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { Content, getHeadings } from '../content/tp.md';
-
-const headings = getHeadings().filter(({ depth }) => depth >= 1 && depth <= 3);
+import SimulationControls from '../components/SimulationControls.astro';
+import ControlDiagram from '../components/ControlDiagram.astro';
+import ResponseChart from '../components/ResponseChart.astro';
+import ActionsChart from '../components/ActionsChart.astro';
+import { Content as SimulationNotes } from '../content/modelo-simulacion.md';
+const base=import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
-<BaseLayout title="Trabajo práctico">
-  <header class="mb-10 max-w-3xl">
-    <p class="mb-3 text-sm font-semibold tracking-wide text-blue-700">TEORÍA DE CONTROL</p>
-    <h1 class="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">Estabilización de tensión</h1>
-    <p class="mt-4 text-lg leading-8 text-slate-600">Análisis de un estabilizador monofásico y del lazo que regula la tensión entregada a la carga.</p>
-    <div class="mt-5 flex flex-wrap gap-2 text-sm font-medium text-slate-600">
-      <span class="rounded-md border border-slate-200 bg-white px-3 py-1">220 V CA</span>
-      <span class="rounded-md border border-slate-200 bg-white px-3 py-1">11 kVA · 50 A</span>
-      <span class="rounded-md border border-blue-100 bg-blue-50 px-3 py-1 text-blue-700">Realimentación negativa</span>
-    </div>
-  </header>
+<BaseLayout title="Simulación" workspace>
+  <div data-revised-experiment class="simulation-shell">
+    <dialog id="controles-simulacion" data-controls-drawer open aria-labelledby="panel-title" class="controls-drawer">
+      <header class="shrink-0 border-b border-slate-200 px-4 py-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <p class="text-sm font-medium text-blue-700">TECNOLOGÍAS DE AUTOMATIZACIÓN</p>
+            <h2 id="panel-title" class="mt-1 text-lg font-semibold tracking-tight text-slate-950">Controles de simulación</h2>
+          </div>
+          <button type="button" data-close-controls aria-label="Cerrar controles" class="flex size-8 shrink-0 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 min-[1366px]:hidden">
+            <svg viewBox="0 0 24 24" class="size-5" fill="none" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+        <a href={`${base}documento/`} class="mt-3 inline-flex items-center gap-2 rounded text-sm font-medium text-blue-700 hover:underline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3h10l4 4v14H5V3Z M15 3v5h4 M8 12h8 M8 16h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          Trabajo práctico
+        </a>
+      </header>
+      <SimulationControls connected />
+    </dialog>
 
-  <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-12">
-    <article class="document prose prose-slate min-w-0 max-w-none rounded-2xl border border-slate-200 bg-white px-6 py-3 sm:px-10 sm:py-6" aria-label="Documento del trabajo práctico">
-      <Content />
-    </article>
-    {headings.length > 0 && (
-      <aside class="order-first lg:order-last lg:sticky lg:top-28" aria-label="Índice del documento">
-        <nav class="rounded-xl border border-slate-200 bg-white p-5 lg:max-h-[calc(100dvh-8rem)] lg:overflow-y-auto" aria-labelledby="indice-titulo">
-          <h2 id="indice-titulo" class="mb-3 text-sm font-semibold text-slate-950">En esta página</h2>
-          <ul class="space-y-1 text-sm">
-            {headings.map(({ depth, slug, text }) => (
-              <li>
-                <a href={`#${slug}`} class:list={['block rounded-md py-2 leading-5 text-slate-600 hover:bg-slate-50 hover:text-blue-700', depth >= 3 ? 'pl-5 pr-2' : 'px-2']}>{text}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </aside>
-    )}
+    <div id="zona-simulacion" tabindex="-1" class="workspace-content">
+      <div class="mobile-controls-bar sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-slate-200 bg-white/95 px-4 py-3 backdrop-blur-sm min-[1366px]:hidden">
+        <button type="button" data-open-controls aria-controls="controles-simulacion" aria-expanded="false" class="inline-flex h-8 items-center gap-2 rounded-md border border-slate-300 px-3 text-sm font-medium text-slate-700 hover:bg-slate-50">
+          <svg viewBox="0 0 24 24" class="size-4" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></svg>
+          Controles
+        </button>
+        <div class="flex items-center gap-4 text-sm tabular-nums">
+          <span class="text-slate-500">Red <strong data-compact-mains class="font-semibold text-amber-700">220,0 V</strong></span>
+          <span class="hidden text-slate-500 min-[480px]:inline">Salida <strong data-compact-output class="font-semibold text-blue-700">220,0 V</strong></span>
+        </div>
+        <button type="button" data-pause-experiment disabled class="h-8 rounded-md px-2 text-sm font-medium text-slate-600 disabled:cursor-not-allowed disabled:text-slate-300">Pausar</button>
+      </div>
+
+      <div class="mx-auto max-w-[100rem] px-4 py-4 sm:px-6">
+        <header class="mb-3 flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+          <div>
+            <h1 class="text-xl font-semibold tracking-tight text-slate-950">Estabilizador de tensión monofásico</h1>
+            <p class="mt-1 text-sm leading-6 text-slate-500">PYSEL EK · Referencia de 220 V · Cuatro Xerox WorkCentre 7655</p>
+          </div>
+          <span data-workspace-controller class="rounded-md bg-white px-3 py-1.5 text-sm font-medium text-slate-600 ring-1 ring-slate-200">PID · Tipo 2</span>
+        </header>
+
+        <p data-controls-preview-status role="status" class="mb-3 text-sm leading-6 text-slate-500">Preparado. Aplicá una perturbación.</p>
+        <ControlDiagram />
+        <section class="workspace-charts mt-3 overflow-hidden rounded-xl border border-slate-200 bg-white xl:grid xl:grid-cols-2" aria-label="Gráficos de la simulación">
+          <ResponseChart embedded compact />
+          <div class="border-t border-slate-200 xl:border-l xl:border-t-0"><ActionsChart /></div>
+        </section>
+        <p data-run-summary hidden class="mt-3 text-sm leading-6 text-slate-600" aria-live="polite"></p>
+        <details id="modelo-simulacion" class="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <summary class="cursor-pointer px-4 py-3 text-sm font-medium text-slate-700">Cómo se calcula esta simulación</summary>
+          <article class="document prose prose-slate max-w-none border-t border-slate-100 px-5 py-3 text-sm sm:px-6"><SimulationNotes /></article>
+        </details>
+      </div>
+    </div>
   </div>
 </BaseLayout>
+
+<script>
+  import '../scripts/experiment.js';
+  import '../scripts/control-drawer.js';
+</script>
+
+<style>
+  .simulation-shell { min-height: 100dvh; }
+  .workspace-content { min-width: 0; min-height: 100dvh; }
+  .controls-drawer {
+    position: fixed; inset: 0 auto 0 0; margin: 0; padding: 0;
+    width: min(22rem, calc(100vw - 1rem)); max-width: none;
+    height: 100dvh; max-height: none; overflow: hidden;
+    border: 0; border-right: 1px solid #e2e8f0; background: white; color: #334155;
+  }
+  .controls-drawer[open] { display: flex; flex-direction: column; }
+  .controls-drawer::backdrop { background: rgb(15 23 42 / 35%); }
+  @media (min-width: 1366px) {
+    .controls-drawer { width: 20rem; }
+    .workspace-content { margin-left: 20rem; }
+  }
+  @media (max-width: 1365px) {
+    .controls-drawer[open]:not(:modal) { display: none; }
+  }
+  .workspace-charts :global([data-response-chart]),
+  .workspace-charts :global([data-actions-chart]) { height: 184px; }
+  @media (min-width: 1600px) and (min-height: 850px) {
+    .workspace-charts :global([data-response-chart]),
+    .workspace-charts :global([data-actions-chart]) { height: 220px; }
+  }
+</style>

@@ -1,9 +1,8 @@
 ---
-import Navbar from '../components/Navbar.astro';
-import 'katex/dist/katex.min.css';
+import '@katex-renderer-css';
 import '../styles/global.css';
 
-const { title, description = 'Análisis y simulación de un estabilizador de tensión desde la teoría de control.', active = 'documento', compact = false } = Astro.props;
+const { title, description = 'Análisis y simulación de un estabilizador de tensión desde la teoría de control.', compact = false, workspace = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -17,16 +16,15 @@ const { title, description = 'Análisis y simulación de un estabilizador de ten
     <title>{title} | TPA</title>
   </head>
   <body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
-    <a href="#contenido" class="skip-link">Saltar al contenido</a>
-    <Navbar active={active} />
-    <main id="contenido" tabindex="-1" class:list={['mx-auto min-h-[calc(100vh-11rem)] max-w-7xl px-5 sm:px-8', compact ? 'py-5 sm:py-6' : 'py-10 sm:py-14']}>
+    <a href={workspace ? '#zona-simulacion' : '#contenido'} class="skip-link">Saltar al contenido</a>
+    <main id="contenido" tabindex="-1" class:list={workspace ? 'min-h-dvh' : ['mx-auto min-h-[calc(100vh-7rem)] max-w-7xl px-5 sm:px-8', compact ? 'py-5 sm:py-6' : 'py-10 sm:py-14']}>
       <slot />
     </main>
-    <footer class="border-t border-slate-200 bg-white">
+    {!workspace && <footer class="border-t border-slate-200 bg-white">
       <div class="mx-auto flex max-w-7xl flex-wrap justify-between gap-2 px-5 py-6 text-sm text-slate-500 sm:px-8">
         <p>Tecnologías para la Automatización</p>
         <p>Estudio académico · PYSEL EK, 11 kVA</p>
       </div>
-    </footer>
+    </footer>}
   </body>
 </html>

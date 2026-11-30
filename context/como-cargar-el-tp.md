@@ -1,6 +1,6 @@
 # Dónde pegar el Markdown del trabajo práctico
 
-El contenido de la página inicial sale de **un único archivo**:
+El contenido de la pestaña **Trabajo práctico**, en `/documento/`, sale de **un único archivo**:
 
 ```text
 src/content/tp.md

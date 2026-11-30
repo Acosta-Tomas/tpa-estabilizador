@@ -13,7 +13,8 @@ export function createActionsChart(svg) {
   function draw(history, experiment) {
     const svgWidth = Math.max(260, Math.round(svg.getBoundingClientRect().width));
     const left = 52, right = 16, top = 34, bottom = 47;
-    const svgHeight = 220, width = svgWidth - left - right, height = svgHeight - top - bottom;
+    const svgHeight = Math.max(160, Math.round(svg.getBoundingClientRect().height));
+    const width = svgWidth - left - right, height = svgHeight - top - bottom;
     set(svg, {viewBox: `0 0 ${svgWidth} ${svgHeight}`});
     let peak = 0.1;
     for (const point of history) for (const key of ['p', 'i', 'd', 'raw']) peak = Math.max(peak, Math.abs(point[key]));
@@ -36,6 +37,20 @@ export function createActionsChart(svg) {
     set(find('[data-action-axes]'), {d: `M${left} ${top}V${top+height}H${left+width}`});
     set(find('[data-action-zero]'), {x1: left, x2: left + width, y1: y(0), y2: y(0)});
     set(find('[data-action-time-label]'), {x: left + width, y: svgHeight - 5});
+    const impulses=find('[data-action-impulses]');
+    if(impulses){
+      impulses.replaceChildren();
+      for(const event of experiment.impulses??[]){
+        const group=document.createElementNS('http://www.w3.org/2000/svg','g');
+        const line=document.createElementNS('http://www.w3.org/2000/svg','line');
+        set(line,{x1:x(event.time),x2:x(event.time),y1:top,y2:top+height,stroke:'#d97706','stroke-dasharray':'3 3','stroke-opacity':.5});
+        const title=document.createElementNS('http://www.w3.org/2000/svg','title');
+        title.textContent=`Impulso D y suma: área ${format.format(event.impulseArea)} unidades de mando·s. La altura no representa un pico finito.`;
+        const label=document.createElementNS('http://www.w3.org/2000/svg','text');
+        set(label,{x:x(event.time)+4,y:top+14,fill:'#b45309','font-size':14});label.textContent='D';
+        group.append(title,line,label);impulses.append(group);
+      }
+    }
     curves.forEach(curve => {
       const key = curve.dataset.actionCurve;
       set(curve, {d: history.map((point, index) => `${index ? 'L' : 'M'}${x(point.time).toFixed(2)},${y(point[key]).toFixed(2)}`).join(' ')});

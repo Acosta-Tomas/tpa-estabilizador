@@ -7,12 +7,11 @@ const curves = [
 ];
 ---
 <section class="min-w-0" aria-labelledby="acciones-titulo">
-  <div class="px-5 pt-4 sm:px-6">
+  <div class="px-4 pt-3">
     <div class="flex flex-wrap items-baseline justify-between gap-2">
-      <h2 id="acciones-titulo" class="font-semibold text-slate-950">Salida de las acciones de control</h2>
-      <span class="text-sm text-slate-500">Una misma escala para las cuatro curvas</span>
+      <h2 id="acciones-titulo" class="text-sm font-semibold leading-5 text-slate-950">Señales P, I, D y suma</h2>
     </div>
-    <div class="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm" aria-label="Referencias de las acciones de control">
+    <div class="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm" aria-label="Referencias de las acciones de control">
       {curves.map(curve => (
         <span class="flex items-center gap-2" style={`color:${curve.color}`}>
           <span class:list={['inline-block w-5 border-t-2', curve.key === 'raw' && 'border-dashed']} aria-hidden="true"></span>
@@ -24,16 +23,17 @@ const curves = [
   <div class="px-2 sm:px-3" role="region" aria-label="Gráfico de las acciones P I D y su suma">
     <svg data-actions-chart viewBox="0 0 800 220" class="block h-[220px] w-full" role="img" aria-labelledby="acciones-curva-titulo acciones-curva-desc">
       <title id="acciones-curva-titulo">Señales proporcional, integral, derivativa y su suma</title>
-      <desc id="acciones-curva-desc">Cuatro curvas de salida del controlador en una escala relativa común. Azul: P. Violeta: I. Ámbar: D. Negra discontinua: suma de las tres acciones antes de aplicar el límite del mando.</desc>
+      <desc id="acciones-curva-desc">Cuatro curvas de salida del controlador en una escala relativa común. Azul: P. Violeta: I. Ámbar: D. Negra discontinua: suma de las tres acciones. Las marcas D señalan impulsos del modelo ideal.</desc>
       <g stroke="#e2e8f0" stroke-width="1">{Array.from({length: 5}, () => <line data-action-grid />)}</g>
       <g fill="#64748b" font-size="14" text-anchor="end">{Array.from({length: 5}, () => <text data-action-y />)}</g>
       <g fill="#64748b" font-size="14" text-anchor="middle">{Array.from({length: 5}, () => <text data-action-x />)}</g>
       <path data-action-axes fill="none" stroke="#94a3b8" />
       <line data-action-zero stroke="#94a3b8" stroke-dasharray="3 4" />
       {curves.map(curve => <path data-action-curve={curve.key} fill="none" stroke={curve.color} stroke-width={curve.key === 'raw' ? '2.5' : '2'} stroke-dasharray={curve.key === 'raw' ? '7 4' : undefined} stroke-linejoin="round" />)}
+      <g data-action-impulses />
       <text x="52" y="20" fill="#64748b" font-size="13">Señal de control · escala relativa</text>
       <text data-action-time-label fill="#64748b" font-size="13" text-anchor="end">Tiempo (s)</text>
     </svg>
   </div>
-  <p class="px-5 pb-4 text-sm leading-6 text-slate-500 sm:px-6">La curva negra es la suma antes del límite. Mando aplicado al actuador: <strong data-control-applied class="font-medium tabular-nums text-slate-700">0,000</strong> <span class="whitespace-nowrap">(límite ±1).</span></p>
+  <p data-derivative-note class="px-4 pb-3 text-sm leading-6 text-slate-500">Señales del controlador en escala relativa.</p>
 </section>

@@ -1,194 +1,163 @@
 ---
-import { controlBlocks } from '../data/control-blocks.js';
-const hasResponse = Astro.slots.has('response');
+const branches = [
+  { key: 'p', name: 'P · Kp', center: 76, color: '#2563eb', background: '#eff6ff' },
+  { key: 'i', name: 'I · Ki / s', center: 140, color: '#7c3aed', background: '#f5f3ff' },
+  { key: 'd', name: 'D · Kd s', center: 204, color: '#d97706', background: '#fffbeb' },
+];
 ---
 
-<figure data-control-diagram aria-labelledby="diagrama-titulo" class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-  <figcaption class="space-y-3 border-b border-slate-200 px-5 py-5 sm:px-6">
-    <h2 id="diagrama-titulo" class="text-base font-semibold leading-6 text-slate-950">Lazo de control del PYSEL EK – Serie A con cuatro Xerox WorkCentre 7655 como carga</h2>
-    <slot name="controls"><div class="flex flex-wrap items-center justify-between gap-3">
-      <p class="text-sm text-slate-500">Seleccioná un bloque para explorar su función.</p>
-      <div class="flex flex-wrap gap-4 text-sm text-slate-600" aria-label="Referencias del diagrama">
-        <span class="flex items-center gap-2"><span class="h-0.5 w-5 bg-amber-600" aria-hidden="true"></span>Red y perturbación</span>
-        <span class="flex items-center gap-2"><span class="h-0.5 w-5 bg-blue-600" aria-hidden="true"></span>Realimentación</span>
-      </div>
-    </div></slot>
+<figure data-live-diagram class="live-diagram overflow-hidden rounded-xl border border-slate-200 bg-white" aria-labelledby="diagrama-titulo">
+  <figcaption class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 pt-3">
+    <h2 id="diagrama-titulo" class="text-sm font-semibold text-slate-950">Lazo de control del PYSEL EK – Serie A</h2>
+    <span class="text-sm text-slate-500">Valores durante el ensayo</span>
   </figcaption>
-
-  <slot name="readouts" />
-  <div class:list={hasResponse && 'xl:grid xl:grid-cols-[minmax(0,1fr)_22rem]'}>
-    <div class="min-w-0">
-
-  <div class="diagram-scroll overflow-x-auto px-2 py-3 sm:px-4" tabindex="0" role="region" aria-label="Diagrama de bloques; desplazable horizontalmente en pantallas pequeñas">
-    <svg viewBox="0 0 1320 640" class="mx-auto block w-full min-w-[760px]" role="group" aria-labelledby="lazo-title lazo-desc">
+  <div class="live-diagram-scroll overflow-x-auto px-2" role="region" aria-label="Diagrama de bloques con valores de la simulación" tabindex="0">
+    <svg data-live-control-diagram viewBox="0 0 1120 270" class="live-diagram-svg mx-auto block w-full" role="img" aria-labelledby="lazo-title lazo-desc">
       <title id="lazo-title">Lazo de control del PYSEL EK – Serie A con cuatro Xerox WorkCentre 7655 como carga</title>
-      <desc id="lazo-desc">La referencia de 220 voltios entra al comparador. El error llega al PID, seguido por la etapa de accionamiento, el servomotor y la escobilla. La posición de la escobilla y la tensión de red entran al autotransformador variable. Su salida alimenta cuatro Xerox conectadas en paralelo. La tensión se mide en la salida y vuelve a la entrada negativa del comparador. La perturbación modifica la tensión de red.</desc>
+      <desc id="lazo-desc">La referencia fija se compara con la tensión medida. El error alimenta en paralelo las ramas P, I y D seleccionadas, cuyas salidas se suman. Siguen la etapa de accionamiento y el servomotor con escobilla. La posición y la tensión de red entran por separado al autotransformador variable. La salida alimenta la carga y vuelve por la medición a la entrada negativa del comparador.</desc>
       <defs>
-        <marker id="signal-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#64748b" /></marker>
-        <marker id="feedback-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#2563eb" /></marker>
-        <marker id="mains-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#b45309" /></marker>
+        <marker id="live-signal-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#64748b" /></marker>
+        <marker id="live-feedback-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#2563eb" /></marker>
+        <marker id="live-mains-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#b45309" /></marker>
       </defs>
 
-      <rect x="212" y="212" width="208" height="212" rx="14" fill="#eff6ff" fill-opacity="0.6" stroke="#cbd5e1" stroke-dasharray="6 5" />
-      <rect x="470" y="212" width="410" height="212" rx="14" fill="#f8fafc" fill-opacity="0.85" stroke="#cbd5e1" stroke-dasharray="6 5" />
-      <rect x="912" y="212" width="242" height="212" rx="14" fill="#f8fafc" fill-opacity="0.85" stroke="#cbd5e1" stroke-dasharray="6 5" />
-      <rect x="516" y="476" width="284" height="140" rx="14" fill="#eff6ff" fill-opacity="0.6" stroke="#cbd5e1" stroke-dasharray="6 5" />
-
-      <!-- La topología reproduce el diagrama del TP, con la red entrando al autotransformador. -->
-      <g fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#signal-arrow)">
-        <path d="M112 330H133" />
-        <path d="M179 330H228" />
-        <path d="M404 330H488" />
-        <path d="M652 330H714" />
-        <path d="M862 330H938" />
-        <path d="M1128 330H1292" />
-        <path d="M1242 330V433" />
+      <g class="diagram-groups" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 4">
+        <rect x="214" y="38" width="204" height="202" rx="8" fill="#f8faff" />
+        <rect x="458" y="96" width="306" height="100" rx="8" />
+        <rect x="808" y="96" width="176" height="100" rx="8" />
       </g>
-      <g fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#mains-arrow)">
-        <path d="M888 88H916V145H927" />
-        <path d="M1203 117V145H973" />
-        <path d="M950 168V274" />
-      </g>
-      <g fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#feedback-arrow)">
-        <path d="M1164 330V556H780" />
-        <path d="M536 556H156V353" />
-      </g>
-      <g fill="#64748b"><circle cx="1242" cy="330" r="3.5" /><circle cx="1164" cy="330" r="3.5" /></g>
-
-      <g class="diagram-group" text-anchor="middle" fill="#475569">
-        <text x="316" y="244">Controlador</text>
-        <text x="675" y="244">Actuación</text>
-        <text x="1060" y="238">Proceso de regulación</text>
-        <text class="diagram-small" x="1060" y="260">(Estabilizador de tensión)</text>
-        <text x="658" y="504">Sistema de medición</text>
+      <g class="group-label" text-anchor="middle">
+        <text x="316" y="28">Controlador</text>
+        <text x="611" y="86">Actuación</text>
+        <text x="896" y="188">Proceso de regulación</text>
       </g>
 
-      <g class="diagram-node" data-block-id="referencia" role="button" tabindex="0" aria-label="Referencia fija" aria-controls="panel-referencia" aria-pressed="false">
-        <rect class="node-body" x="12" y="262" width="100" height="112" rx="12" fill="#fff" stroke="#cbd5e1" />
-        <text class="diagram-title" x="62" y="289" text-anchor="middle" fill="#0f172a">φᵢ(t)</text>
-        <text class="diagram-small" x="62" y="316" text-anchor="middle" fill="#475569">(Referencia)</text>
-        <text class="diagram-value" x="62" y="350" text-anchor="middle">220 V</text>
+      <!-- Trayectoria directa, con el PID paralelo en el lugar del controlador original. -->
+      <g class="signal" marker-end="url(#live-signal-arrow)">
+        <path d="M90 140H106" />
+        <path d="M134 140H218" />
+        <path d="M406 140H470" />
+        <path d="M590 140H642" />
+        <path d="M752 140H820" />
+        <path d="M972 140H1110" />
+        <path d="M1085 140V200" />
       </g>
+      <path class="signal" d="M218 76V204" />
+      <circle cx="218" cy="140" r="3" fill="#64748b" />
+      {branches.map(branch => (
+        <g data-diagram-branch={branch.key} data-active="true" style={`--branch-color:${branch.color};--branch-background:${branch.background}`}>
+          <path class="pid-wire" d={`M218 ${branch.center}H250`} marker-end="url(#live-signal-arrow)" />
+          <path class="pid-wire" d={branch.key === 'p' ? 'M344 76H392V126' : branch.key === 'i' ? 'M344 140H378' : 'M344 204H392V154'} marker-end="url(#live-signal-arrow)" />
+          <rect class="pid-box" x="250" y={branch.center-24} width="94" height="48" rx="6" />
+          <text class="pid-name" x="297" y={branch.center-7} text-anchor="middle">{branch.name}</text>
+          <text data-diagram-pid-value={branch.key} class="pid-value" x="297" y={branch.center+16} text-anchor="middle">0,00</text>
+          <title data-diagram-pid-title={branch.key}>{branch.name}: activa; señal de mando relativa.</title>
+        </g>
+      ))}
 
-      <g class="diagram-node" data-block-id="comparador" role="button" tabindex="0" aria-label="Comparador" aria-controls="panel-comparador" aria-pressed="false">
-        <circle class="node-body" cx="156" cy="330" r="23" fill="#fff" stroke="#94a3b8" />
-        <text x="156" y="338" font-size="25" text-anchor="middle" fill="#0f172a">Σ</text>
+      <g class="summing" text-anchor="middle">
+        <circle cx="120" cy="140" r="14" />
+        <text x="120" y="146">Σ</text>
+        <circle cx="392" cy="140" r="14" />
+        <text x="392" y="146">Σ</text>
       </g>
-      <g class="diagram-label" text-anchor="middle" fill="#475569">
-        <text x="125" y="316">+</text>
-        <text x="174" y="375">−</text>
-        <text x="204" y="307">e(t)</text>
-        <text x="446" y="307">u(t)</text>
-        <text data-diagram-value="command" class="diagram-readout" x="446" y="354">0,000</text>
-        <text x="900" y="302">x(t)</text>
-        <text class="diagram-small" x="900" y="322">(posición)</text>
-        <text data-diagram-value="position" class="diagram-readout" x="900" y="354">50,0 %</text>
-        <text x="1260" y="293">φₒ(t)</text>
-        <text x="1260" y="316">(Vout)</text>
-        <text data-diagram-value="output" class="diagram-readout" x="1260" y="355">220,0 V</text>
-      </g>
-
-      <g class="diagram-node" data-block-id="pid" role="button" tabindex="0" aria-label="Controlador PID" aria-controls="panel-pid" aria-pressed="false">
-        <rect class="node-body" x="228" y="274" width="176" height="112" rx="12" fill="#eff6ff" stroke="#93c5fd" />
-        <text data-diagram-controller class="diagram-title" x="316" y="304" text-anchor="middle" fill="#1d4ed8">PID completo</text>
-        <rect data-pid-fill="p" x="242" y="322" width="42" height="39" rx="8" fill="#93c5fd" />
-        <rect data-pid-fill="i" x="295" y="322" width="42" height="39" rx="8" fill="#a5b4fc" />
-        <rect data-pid-fill="d" x="348" y="322" width="42" height="39" rx="8" fill="#fcd34d" />
-        <g font-size="21" font-weight="600" text-anchor="middle"><text x="263" y="349" fill="#1d4ed8">P</text><text x="316" y="349" fill="#4338ca">I</text><text x="369" y="349" fill="#92400e">D</text></g>
-      </g>
-
-      <g class="diagram-node" data-block-id="accionamiento" role="button" tabindex="0" aria-label="Etapa de accionamiento" aria-controls="panel-accionamiento" aria-pressed="false">
-        <rect class="node-body" x="488" y="274" width="164" height="112" rx="12" fill="#fff" stroke="#cbd5e1" />
-        <text class="diagram-title" text-anchor="middle" fill="#0f172a"><tspan x="570" y="324">Etapa de</tspan><tspan x="570" y="351">accionamiento</tspan></text>
-      </g>
-      <g class="diagram-node" data-block-id="motor" role="button" tabindex="0" aria-label="Servomotor y escobilla" aria-controls="panel-motor" aria-pressed="false">
-        <rect class="node-body" x="714" y="274" width="148" height="112" rx="12" fill="#fff" stroke="#cbd5e1" />
-        <text class="diagram-title" text-anchor="middle" fill="#0f172a"><tspan x="788" y="324">Servomotor</tspan><tspan x="788" y="351">y escobilla</tspan></text>
-      </g>
-      <g class="diagram-node" data-block-id="regulacion" role="button" tabindex="0" aria-label="Autotransformador variable" aria-controls="panel-regulacion" aria-pressed="false">
-        <rect class="node-body" x="938" y="274" width="190" height="112" rx="12" fill="#fff" stroke="#cbd5e1" />
-        <text class="diagram-title" text-anchor="middle" fill="#0f172a"><tspan x="1033" y="324">Autotransformador</tspan><tspan x="1033" y="351">variable</tspan></text>
+      <g class="sign-label" text-anchor="middle">
+        <text x="103" y="129">+</text>
+        <text x="103" y="166" fill="#2563eb">−</text>
+        <text x="377" y="119">+</text>
+        <text x="360" y="133">+</text>
+        <text x="377" y="174">+</text>
       </g>
 
       <g text-anchor="middle">
-        <text class="diagram-value" x="810" y="76">220 V</text>
-        <text class="diagram-small" x="810" y="103" fill="#64748b">(valor nominal)</text>
-        <circle cx="950" cy="145" r="23" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" />
-        <text x="950" y="153" font-size="25" fill="#92400e">Σ</text>
-        <text class="diagram-label" x="915" y="134" fill="#92400e">+</text>
-        <text class="diagram-label" x="985" y="134" fill="#92400e">+</text>
-        <text data-diagram-value="input" class="diagram-label" x="1033" y="196" fill="#92400e">Vin(t) = 220,0 V</text>
+        <text class="signal-label" x="52" y="113">φᵢ(t)</text>
+        <text class="secondary-label" x="52" y="137">Referencia</text>
+        <text class="voltage" x="52" y="163">220,0 V</text>
+        <text class="signal-label" x="172" y="120">e(t)</text>
+        <text data-diagram-value="error" class="voltage" x="172" y="165">0,0 V</text>
+        <text class="signal-label" x="438" y="119">u(t)</text>
+        <text data-diagram-value="raw" class="control-value" x="438" y="180">0,00</text>
+        <text class="signal-label" x="616" y="128">a(t)</text>
+        <text class="signal-label" x="786" y="119">x(t)</text>
+        <text class="secondary-label" x="786" y="165">posición</text>
       </g>
-      <g class="diagram-node" data-block-id="red" role="button" tabindex="0" aria-label="Perturbación de red" aria-controls="panel-red" aria-pressed="true">
-        <rect class="node-body" x="1100" y="39" width="206" height="78" rx="12" fill="#fffbeb" stroke="#fbbf24" />
-        <text data-diagram-value="disturbance" class="diagram-title" x="1203" y="72" text-anchor="middle" fill="#92400e">d₁(t) = 0,0 V</text>
-        <text class="diagram-label" x="1203" y="101" text-anchor="middle" fill="#a16207">(variación de la red)</text>
+      <g class="process-block" text-anchor="middle">
+        <rect x="470" y="111" width="120" height="58" rx="6" />
+        <text><tspan x="530" y="134">Etapa de</tspan><tspan x="530" y="155">accionamiento</tspan></text>
+        <rect x="642" y="111" width="110" height="58" rx="6" />
+        <text><tspan x="697" y="134">Servomotor</tspan><tspan x="697" y="155">y escobilla</tspan></text>
+        <rect x="820" y="111" width="152" height="58" rx="6" />
+        <text><tspan x="896" y="134">Autotransformador</tspan><tspan x="896" y="155">variable</tspan></text>
+      </g>
+      <text data-diagram-value="correction" class="secondary-label correction-value" x="896" y="215" text-anchor="middle">Efecto: 0,0 V eq.</text>
+
+      <!-- Segunda entrada del autotransformador: red nominal más perturbación. -->
+      <g class="mains" marker-end="url(#live-mains-arrow)">
+        <path d="M780 24V36H883" />
+        <path d="M1040 24V36H909" />
+        <path d="M896 49V111" />
+      </g>
+      <circle cx="896" cy="36" r="13" fill="#fffbeb" stroke="#b45309" stroke-width="1.5" />
+      <text x="896" y="42" text-anchor="middle" class="sum-label" fill="#92400e">Σ</text>
+      <g class="sign-label" text-anchor="middle" fill="#92400e"><text x="877" y="28">+</text><text x="915" y="28">+</text></g>
+      <text x="780" y="17" text-anchor="middle" class="signal-label">220 V</text>
+      <text data-diagram-value="disturbance" x="1040" y="17" text-anchor="middle" class="mains-value">d₁(t): 0,0 V</text>
+      <text data-diagram-value="input" x="913" y="78" class="mains-value">Vin(t): 220,0 V</text>
+
+      <g text-anchor="middle">
+        <text class="signal-label" x="1040" y="115">φₒ(t) · Vout</text>
+        <text data-diagram-value="output" class="voltage output-value" x="1040" y="166">220,0 V</text>
+      </g>
+      <circle cx="1085" cy="140" r="3" fill="#64748b" />
+      <g class="load-block" text-anchor="middle">
+        <rect x="1020" y="200" width="94" height="62" rx="6" />
+        <text><tspan x="1067" y="217">4 × Xerox</tspan><tspan x="1067" y="236">WorkCentre</tspan><tspan x="1067" y="254">7655</tspan></text>
       </g>
 
-      <g class="diagram-node" data-block-id="carga" role="button" tabindex="0" aria-label="Cuatro Xerox WorkCentre 7655" aria-controls="panel-carga" aria-pressed="false">
-        <rect class="node-body" x="1176" y="436" width="132" height="128" rx="12" fill="#f8fafc" stroke="#cbd5e1" />
-        <text class="diagram-title" text-anchor="middle" fill="#0f172a"><tspan x="1242" y="465">4 × Xerox</tspan><tspan x="1242" y="489">WorkCentre</tspan><tspan x="1242" y="513">7655</tspan></text>
-        <text class="diagram-small" x="1242" y="544" text-anchor="middle" fill="#64748b">Carga fija</text>
+      <!-- La medición se toma de la salida, antes de la rama de carga. -->
+      <g class="feedback" marker-end="url(#live-feedback-arrow)">
+        <path d="M1000 140V244H706" />
+        <path d="M560 244H120V154" />
       </g>
-      <g class="diagram-node" data-block-id="medicion" role="button" tabindex="0" aria-label="Medición de tensión" aria-controls="panel-medicion" aria-pressed="false">
-        <rect class="node-body" x="536" y="522" width="244" height="72" rx="12" fill="#eff6ff" stroke="#93c5fd" />
-        <text class="diagram-title" x="658" y="552" text-anchor="middle" fill="#1d4ed8">Medición de tensión</text>
-        <text data-diagram-value="measured" class="diagram-label" x="658" y="579" text-anchor="middle" fill="#475569">Vout = 220,0 V</text>
-      </g>
-      <text class="diagram-label" x="334" y="539" text-anchor="middle" fill="#1d4ed8">yₘ(t)</text>
-      <text class="diagram-small" x="334" y="585" text-anchor="middle" fill="#64748b">Realimentación negativa</text>
+      <circle cx="1000" cy="140" r="3" fill="#2563eb" />
+      <rect x="560" y="221" width="146" height="46" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5" />
+      <text x="633" y="213" text-anchor="middle" class="group-label">Sistema de medición</text>
+      <text x="633" y="237" text-anchor="middle" class="measurement-label">Medición de tensión</text>
+      <text data-diagram-value="measured" x="633" y="259" text-anchor="middle" class="measurement-value">220,0 V</text>
+      <text x="340" y="263" text-anchor="middle" class="measurement-label">vₘ(t) · Realimentación negativa</text>
     </svg>
   </div>
-
-      <slot name="actions" />
-    </div>
-    <slot name="response" />
-  </div>
-
-  <details data-block-details class="border-t border-slate-200 bg-slate-50/80 px-5 py-3 sm:px-6">
-    <summary class="cursor-pointer text-sm font-medium text-slate-600">Funciones de los bloques</summary>
-    <div class="pt-5" aria-label="Descripción del bloque seleccionado">
-    <p class="sr-only" role="status" aria-live="polite" aria-atomic="true">Bloque seleccionado: <span data-current-block>Perturbación de red</span></p>
-    {controlBlocks.map((block) => (
-      <section data-block-panel={block.id} id={`panel-${block.id}`} hidden={block.id !== 'red'} aria-labelledby={`titulo-${block.id}`}>
-        <div class="grid gap-4 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-8">
-          <div>
-            <p class="text-sm font-medium text-slate-500">{block.category}</p>
-            <h3 id={`titulo-${block.id}`} class="mt-1 text-lg font-semibold tracking-tight text-slate-950">{block.title}</h3>
-          </div>
-          <div class="min-w-0 text-sm leading-6 text-slate-600">
-            <p>{block.description}</p>
-            <dl class="mt-3 grid gap-2 sm:grid-cols-2 sm:gap-6">
-              <div><dt class="font-semibold text-slate-800">Entrada</dt><dd>{block.input}</dd></div>
-              <div><dt class="font-semibold text-slate-800">Salida</dt><dd>{block.output}</dd></div>
-            </dl>
-            <p class="mt-3 text-slate-500">{block.detail}</p>
-          </div>
-        </div>
-      </section>
-    ))}
-    </div>
-  </details>
 </figure>
 
-<script>
-  import '../scripts/control-diagram.js';
-</script>
-
 <style>
-  svg { font-family: var(--font-sans); }
-  .diagram-label { font-size: 18px; }
-  .diagram-title { font-size: 20px; font-weight: 500; }
-  .diagram-group { font-size: 19px; font-weight: 600; }
-  .diagram-small { font-size: 17.5px; font-weight: 400; }
-  .diagram-readout { font-size: 16.5px; font-weight: 500; fill: #1d4ed8; font-variant-numeric: tabular-nums; }
-  .diagram-value { font-size: 26px; font-weight: 600; fill: #0f172a; }
-  .diagram-node { cursor: pointer; }
-  .node-body { stroke-width: 1.8; transition: stroke 120ms, stroke-width 120ms, fill 120ms; }
-  .diagram-node:hover .node-body { stroke: #3b82f6; stroke-width: 3; }
-  .diagram-node[aria-pressed="true"] .node-body { stroke: #2563eb; stroke-width: 3; }
-  .diagram-node[data-block-id="red"][aria-pressed="true"] .node-body { stroke: #b45309; }
-  .diagram-node:focus-visible { outline: none; }
-  .diagram-node:focus-visible .node-body { stroke: #1d4ed8; stroke-width: 4; }
-  @media (prefers-reduced-motion: reduce) { .node-body { transition: none; } }
+  .live-diagram-svg { height: 224px; min-width: 920px; font-family: var(--font-sans); }
+  .signal, .pid-wire, .mains, .feedback { fill: none; stroke: #64748b; stroke-width: 1.7; }
+  .mains { stroke: #b45309; }
+  .feedback { stroke: #2563eb; }
+  .group-label { font-size: 15px; font-weight: 600; fill: #475569; }
+  .signal-label { font-size: 16px; fill: #475569; }
+  .secondary-label { font-size: 14px; fill: #64748b; }
+  .voltage { font-size: 18px; font-weight: 600; fill: #334155; font-variant-numeric: tabular-nums; }
+  .output-value { fill: #1d4ed8; }
+  .control-value, .mains-value { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .control-value { fill: #334155; }
+  .mains-value { fill: #b45309; }
+  .summing circle { fill: white; stroke: #94a3b8; stroke-width: 1.5; }
+  .summing text, .sum-label { font-size: 20px; }
+  .sign-label { font-size: 17px; }
+  .process-block rect { fill: white; stroke: #cbd5e1; stroke-width: 1.5; }
+  .process-block text { fill: #334155; font-size: 16px; }
+  .pid-box { fill: var(--branch-background); stroke: var(--branch-color); stroke-width: 1.5; }
+  .pid-name { fill: var(--branch-color); font-size: 16px; font-weight: 600; }
+  .pid-value { fill: var(--branch-color); font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  [data-diagram-branch][data-active="false"] .pid-box { fill: #f8fafc; stroke: #cbd5e1; stroke-dasharray: 4 3; }
+  [data-diagram-branch][data-active="false"] :is(.pid-name,.pid-value) { fill: #64748b; }
+  [data-diagram-branch][data-active="false"] .pid-value { font-size: 14px; }
+  [data-diagram-branch][data-active="false"] .pid-wire { stroke: #cbd5e1; stroke-dasharray: 3 3; }
+  .load-block rect { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.5; }
+  .load-block text { fill: #475569; font-size: 15px; }
+  .measurement-label { fill: #2563eb; font-size: 15px; }
+  .measurement-value { fill: #1d4ed8; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  @media (min-width: 1600px) and (min-height: 850px) { .live-diagram-svg { height: 256px; } }
+  @media (max-width: 639px) { .live-diagram-svg { height: 230px; } }
 </style>

@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "test": "node --test",
-    "vista:tp": "node scripts/render-revision-tp.mjs"
+    "vista:tp": "node scripts/render-revision-tp.mjs",
+    "verificar:modelo": "node scripts/verificar-modelo.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
