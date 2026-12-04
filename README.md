@@ -13,8 +13,8 @@ El simulador y el código son de acceso público, sin inicio de sesión ni solic
 **Recursos necesarios:** una computadora con navegador actualizado y conexión a Internet.
 
 1. Abrir el enlace del simulador y entrar a **Controles** si el panel no está visible.
-2. Seleccionar las acciones **P, I y D** y preparar un escalón, una rampa o un pulso de tensión. Presionar **Aplicar** para ejecutar la prueba.
-3. Observar el diagrama y los gráficos. Usar **Pausar / Continuar** o **Reiniciar** para controlar el ensayo. Cambiar las acciones reinicia la prueba.
+2. La simulación comienza a correr a **220 V**. Elegir las acciones **P, I y D** y aplicar un **escalón sostenido**, una **rampa** de 1–10 s o un **pulso** de 0,1–10 s. Los gráficos muestran los últimos 20 segundos.
+3. En **Corte por tensión**, ajustar el umbral y la demora de baja y alta. Usar **Pausar / Continuar** o **Reiniciar** para controlar la simulación. Un corte deja la salida en 0 V y exige reiniciar; cambiar P/I/D también reinicia. **Cómo se calcula esta simulación** explica el modelo y los valores adoptados.
 
 ## Ejecutar en local (opcional)
 

@@ -1,4 +1,5 @@
 ---
+import {PROTECTION} from '../simulation/supply-failure.js';
 const { voltage = 220, connected = false } = Astro.props;
 const actions = [
   { key: 'p', name: 'Proporcional' },
@@ -8,51 +9,48 @@ const actions = [
 const trials = [
   { shape: 'step', name: 'escalón', amplitude: -30, duration: 0, durationMin: 0, durationMax: 0, durationStep: 0 },
   { shape: 'ramp', name: 'rampa', amplitude: 10, duration: 3, durationMin: 1, durationMax: 10, durationStep: 1 },
-  { shape: 'pulse', name: 'pulso', amplitude: 10, duration: 1, durationMin: 0.5, durationMax: 3, durationStep: 0.5 },
+  { shape: 'pulse', name: 'pulso', amplitude: 10, duration: 0.2, durationMin: 0.1, durationMax: 10, durationStep: 0.1 },
 ];
 const signed = value => value < 0 ? `−${Math.abs(value)}` : value > 0 ? `+${value}` : '0';
 const seconds = value => new Intl.NumberFormat('es-AR', { maximumFractionDigits: 1 }).format(value);
+const protectionSides=[{key:'low',name:'Baja',min:100,max:220},{key:'high',name:'Alta',min:220,max:300}];
 ---
 
 <section data-new-controls data-connected={String(connected)} data-voltage={voltage} aria-label="Controles de la simulación" class="flex min-h-0 flex-1 flex-col bg-white">
-  <div class="shrink-0 border-b border-amber-100 bg-amber-50/70 px-4 py-3">
+  <div class="shrink-0 border-b border-amber-100 bg-amber-50/70 px-4 py-2">
     <div class="flex items-baseline justify-between gap-3">
       <span class="text-sm font-medium text-amber-900">Red actual</span>
       <output data-current-mains-voltage class="text-2xl font-semibold tabular-nums tracking-tight text-amber-700">{voltage} V</output>
     </div>
-    <p class="mt-1 text-sm text-amber-900">
-      <span>220 V nominales</span><span data-current-perturbation-sign>{voltage < 220 ? ' − ' : ' + '}</span><strong data-current-perturbation class="font-semibold tabular-nums">{Math.abs(voltage-220)} V</strong><span> de perturbación</span>
-    </p>
-    <div class="mt-3 flex items-baseline justify-between gap-3 border-t border-amber-200/60 pt-2 text-sm">
+    <div data-output-panel class="mt-2 flex items-baseline justify-between gap-3 rounded-md px-2 py-1 text-sm">
       <span class="text-slate-600">Salida a la carga</span>
-      <output data-sidebar-output class="text-lg font-semibold tabular-nums text-blue-700">220,0 V</output>
+      <output data-sidebar-output class="text-2xl font-semibold tabular-nums text-blue-700">220,0 V</output>
     </div>
   </div>
 
   <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-    <fieldset class="border-b border-slate-100 px-4 py-4">
+    <fieldset class="border-b border-slate-100 px-4 py-2">
       <legend class="sr-only">Acciones del controlador</legend>
       <h2 class="text-sm font-semibold text-slate-900">Controlador</h2>
-      <div class="mt-2 grid gap-1">
+      <div class="mt-2 grid">
         {actions.map(action => (
-          <label class="inline-flex h-8 cursor-pointer items-center gap-2 text-sm text-slate-700">
+          <label title="Cambiar las acciones reinicia el ensayo." class="inline-flex h-7 cursor-pointer items-center gap-2 text-sm text-slate-700">
             <input type="checkbox" checked data-control-action={action.key} class="size-4 cursor-pointer rounded accent-blue-700" />
             <span>{action.name} <span class="text-slate-500">({action.key.toUpperCase()})</span></span>
           </label>
         ))}
       </div>
-      <p class="mt-2 text-sm text-slate-500">Cambiar las acciones reinicia el ensayo.</p>
     </fieldset>
 
-    <fieldset class="px-4 py-4">
+    <fieldset data-regulation-controls class="px-4 py-2">
       <legend class="sr-only">Perturbaciones de red</legend>
       <h2 class="text-sm font-semibold text-slate-900">Perturbaciones de red</h2>
-      <div class="mt-3 grid gap-4">
+      <div class="mt-2 grid gap-2">
         {trials.map(trial => (
           <div data-trial-row data-trial-name={trial.name} data-duration-min={trial.durationMin} data-duration-max={trial.durationMax} role="group" aria-label={`Variación y duración para ${trial.name}`}>
             <div class="mb-1 flex items-baseline justify-between gap-2 text-sm">
               <span class="font-medium capitalize text-slate-700">{trial.name}</span>
-              <span class="text-slate-500">{trial.durationStep > 0 ? `${seconds(trial.durationMin)}–${seconds(trial.durationMax)} s` : 'Sostenido'}</span>
+              <output data-target-value class="text-xs tabular-nums text-slate-500">Red → {voltage+trial.amplitude} V</output>
             </div>
             <div class="grid grid-cols-[7rem_5.5rem_minmax(0,1fr)] items-center gap-2">
               <div class="inline-flex items-center">
@@ -63,7 +61,7 @@ const seconds = value => new Intl.NumberFormat('es-AR', { maximumFractionDigits:
               {trial.durationStep > 0 ? (
                 <div class="inline-flex items-center">
                   <button type="button" data-adjust-duration={-trial.durationStep} aria-label={`Disminuir duración de ${trial.name} en ${seconds(trial.durationStep)} s`} class="flex h-8 w-6 shrink-0 items-center justify-center rounded-md text-lg text-slate-600 hover:bg-slate-100 disabled:cursor-not-allowed disabled:text-slate-300">−</button>
-                  <output data-duration-value aria-label={`Duración preparada para ${trial.name}`} class="w-10 text-center text-sm font-medium tabular-nums text-slate-800">{seconds(trial.duration)} s</output>
+                  <input type="number" required data-duration-value aria-label={`Duración preparada para ${trial.name}`} value={trial.duration} min={trial.durationMin} max={trial.durationMax} step={trial.durationStep} class="w-9 min-w-0 rounded bg-transparent text-center text-sm font-medium tabular-nums text-slate-800 outline-none [appearance:textfield] focus:bg-blue-50 focus:ring-1 focus:ring-blue-400 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none" /><span class="text-xs text-slate-500">s</span>
                   <button type="button" data-adjust-duration={trial.durationStep} aria-label={`Aumentar duración de ${trial.name} en ${seconds(trial.durationStep)} s`} class="flex h-8 w-6 shrink-0 items-center justify-center rounded-md text-lg text-slate-600 hover:bg-slate-100 disabled:cursor-not-allowed disabled:text-slate-300">+</button>
                 </div>
               ) : <span class="text-center text-sm text-slate-500">Se mantiene</span>}
@@ -72,17 +70,37 @@ const seconds = value => new Intl.NumberFormat('es-AR', { maximumFractionDigits:
           </div>
         ))}
       </div>
-      <p class="mt-4 text-sm text-slate-500">Red permitida: 160–230 V.</p>
+    </fieldset>
+    <fieldset class="border-t border-slate-100 px-4 py-2">
+      <legend class="sr-only">Ajustes de protección</legend>
+      <h2 class="text-sm font-semibold text-slate-900">Corte por tensión</h2>
+      <div class="mt-1 grid grid-cols-[2.5rem_minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-2 gap-y-1 text-xs">
+        <span></span><span class="text-slate-500">Umbral</span><span class="text-slate-500">Demora</span>
+        {protectionSides.map(side=><Fragment>
+          <span class="text-slate-700">{side.name}</span>
+          <label class="flex h-7 items-center rounded-md border border-slate-200 bg-slate-50 px-2 focus-within:border-blue-500">
+            <span class="sr-only">Umbral de {side.name.toLowerCase()} tensión</span>
+            <input type="number" aria-label={`Umbral de ${side.name.toLowerCase()} tensión`} data-protection-setting={side.key} value={PROTECTION[side.key]} min={side.min} max={side.max} step="1" class="w-full min-w-0 bg-transparent text-right text-sm tabular-nums outline-none disabled:opacity-50" />
+            <span class="ml-1 text-slate-500">V</span>
+          </label>
+          <label class="flex h-7 items-center rounded-md border border-slate-200 bg-slate-50 px-2 focus-within:border-blue-500">
+            <span class="sr-only">Demora de corte por {side.name.toLowerCase()} tensión</span>
+            <input type="number" aria-label={`Demora de corte por ${side.name.toLowerCase()} tensión`} data-protection-setting={`${side.key}Delay`} value={PROTECTION[`${side.key}Delay`]} min="0.1" max="10" step="0.1" class="w-full min-w-0 bg-transparent text-right text-sm tabular-nums outline-none disabled:opacity-50" />
+            <span class="ml-1 text-slate-500">s</span>
+          </label>
+        </Fragment>)}
+      </div>
+      <p data-protection-error hidden class="mt-1 text-xs leading-4 text-red-700" role="status"></p>
     </fieldset>
   </div>
 
-  <div class="shrink-0 border-t border-slate-200 bg-white px-4 py-3">
+  <div class="shrink-0 border-t border-slate-200 bg-white px-4 py-2">
     <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500">
       <strong data-controller-label class="font-medium text-slate-800" aria-live="polite">PID completo</strong>
       <span data-loop-type>Tipo 2</span>
       <span data-live-time class="ml-auto tabular-nums text-slate-600" aria-label="Tiempo simulado">0,0 s</span>
     </div>
-    <div class="mt-3 flex gap-2">
+    <div class="mt-2 flex gap-2">
       <button type="button" data-pause-experiment disabled class="h-8 rounded-md border border-slate-200 px-3 text-sm font-medium text-slate-500 hover:bg-slate-50 disabled:cursor-not-allowed disabled:text-slate-300" title="Pausar o continuar el ensayo">Pausar</button>
       <button type="button" data-reset-controls class="h-8 rounded-md border border-slate-300 bg-white px-3 text-sm font-medium text-slate-700 hover:bg-slate-100">Reiniciar</button>
     </div>
@@ -92,10 +110,13 @@ const seconds = value => new Intl.NumberFormat('es-AR', { maximumFractionDigits:
 
 <script>
   import {targetWithinRange,canAdjustAmplitude} from '../simulation/control-settings.js';
+  import {validateProtection} from '../simulation/supply-failure.js';
   // Controles de la simulación. Ajustar prepara la siguiente prueba; Aplicar la ejecuta.
   document.querySelectorAll('[data-new-controls]').forEach(root => {
     const toggles = [...root.querySelectorAll('[data-control-action]')];
     const label = root.querySelector('[data-controller-label]');
+    const protectionInputs=[...root.querySelectorAll('[data-protection-setting]')];
+    const protectionError=root.querySelector('[data-protection-error]');
     const names = { pid: 'PID completo', pi: 'PI', pd: 'PD', p: 'Solo P', i: 'Solo I', d: 'Solo D', id: 'I + D', '': 'Sin control' };
     const signed = value => value < 0 ? `−${Math.abs(value)}` : value > 0 ? `+${value}` : '0';
     const seconds = value => new Intl.NumberFormat('es-AR', { maximumFractionDigits: 1 }).format(value);
@@ -112,20 +133,23 @@ const seconds = value => new Intl.NumberFormat('es-AR', { maximumFractionDigits:
       const apply = row.querySelector('[data-perturbation]');
       const amplitude = Number(apply.dataset.amplitude);
       const duration = Number(apply.dataset.duration);
+      const durationInput=row.querySelector('[data-duration-value]');
+      const validDraft=!durationInput||document.activeElement!==durationInput||durationInput.checkValidity();
       const target = voltage() + amplitude;
       row.querySelector('[data-amplitude-value]').textContent = `${signed(amplitude)} V`;
+      row.querySelector('[data-target-value]').textContent = `Red → ${seconds(target)} V`;
+      row.querySelector('[data-target-value]').hidden=root.dataset.service==='off';
       apply.dataset.targetVoltage = String(target);
-      apply.disabled = root.dataset.canApply === 'false' || amplitude === 0 || !valid(amplitude) || !validDuration(row, duration);
-      const end = apply.dataset.perturbation === 'pulse'
-        ? ` durante ${seconds(duration)} s y después retorna.`
-        : apply.dataset.perturbation === 'ramp' ? ` en ${seconds(duration)} s y se mantiene.` : ' y se mantiene.';
+      apply.disabled = root.dataset.canApply === 'false' || root.dataset.protectionValid==='false' || !validDraft || amplitude === 0 || !valid(amplitude) || !validDuration(row, duration);
+      const end = apply.dataset.perturbation === 'step'?' y se mantiene.':apply.dataset.perturbation === 'pulse'
+        ? ` durante ${seconds(duration)} s y después retorna.`:` en ${seconds(duration)} s y se mantiene.`;
       apply.title = amplitude === 0 ? 'Elegí una variación distinta de 0 V.' : `La red pasa de ${voltage()} a ${target} V${end}`;
       row.querySelectorAll('[data-adjust-amplitude]').forEach(button => {
         button.disabled = !canAdjustAmplitude(voltage(),amplitude,Number(button.dataset.adjustAmplitude));
-        button.title = button.disabled ? 'El cambio dejaría la red fuera del rango de 160–230 V.' : `${Number(button.dataset.adjustAmplitude) < 0 ? 'Disminuir' : 'Aumentar'} la variación en 5 V`;
+        button.title = button.disabled ? 'Los controles permiten ensayos de 100 a 300 V.' : `${Number(button.dataset.adjustAmplitude) < 0 ? 'Disminuir' : 'Aumentar'} la variación en 5 V`;
       });
       const durationOutput = row.querySelector('[data-duration-value]');
-      if (durationOutput) durationOutput.textContent = `${seconds(duration)} s`;
+      if (durationOutput&&document.activeElement!==durationOutput) durationOutput.value = String(duration);
       row.querySelectorAll('[data-adjust-duration]').forEach(button => {
         const next = Number((duration + Number(button.dataset.adjustDuration)).toFixed(2));
         button.disabled = !validDuration(row, next);
@@ -141,25 +165,56 @@ const seconds = value => new Intl.NumberFormat('es-AR', { maximumFractionDigits:
       announce(`Control elegido: ${names[enabled]}. Vista de controles, todavía sin cálculo.`);
     }
     toggles.forEach(toggle => toggle.addEventListener('change', updateController));
+    function protectionValues(){
+      try{
+        if(protectionInputs.some(input=>!input.checkValidity()))throw new Error('Revisá los umbrales y las demoras (0,1–10 s).');
+        const settings=validateProtection(Object.fromEntries(protectionInputs.map(input=>[input.dataset.protectionSetting,Number(input.value)])));
+        root.dataset.protectionValid='true';protectionError.hidden=true;
+        return settings;
+      }catch(error){
+        root.dataset.protectionValid='false';protectionError.hidden=false;protectionError.textContent=error.message;
+        return null;
+      }finally{root.querySelectorAll('[data-trial-row]').forEach(renderTrial);}
+    }
+    protectionInputs.forEach(input=>{
+      const applyProtection=()=>{
+        const settings=protectionValues();
+        if(settings)root.dispatchEvent(new CustomEvent('controls:protection-change',{bubbles:true,detail:settings}));
+      };
+      input.addEventListener('input',applyProtection);
+      input.addEventListener('change',applyProtection);
+    });
+    root.addEventListener('controls:protection-sync',event=>{
+      protectionInputs.forEach(input=>{input.value=String(event.detail[input.dataset.protectionSetting]);});
+      protectionValues();
+    });
     root.addEventListener('controls:state', event => {
       const {snapshot:s,paused,busy,canApply} = event.detail;
-      const format = (value,digits=1) => new Intl.NumberFormat('es-AR',{maximumFractionDigits:digits,minimumFractionDigits:digits}).format(Math.abs(value)<.5*10**-digits?0:value);
+      const format = (value,digits=1) => Number.isFinite(value)?new Intl.NumberFormat('es-AR',{maximumFractionDigits:digits,minimumFractionDigits:digits}).format(Math.abs(value)<.5*10**-digits?0:value):'—';
       root.dataset.voltage = String(s.input);
+      root.dataset.service = s.serviceAvailable===false?'off':'on';
       root.dataset.canApply = String(canApply);
       root.querySelector('[data-current-mains-voltage]').textContent = `${format(s.input)} V`;
-      root.querySelector('[data-sidebar-output]').textContent = `${format(s.output)} V`;
-      const disturbance=s.input-220;
-      root.querySelector('[data-current-perturbation-sign]').textContent=disturbance<0?' − ':' + ';
-      root.querySelector('[data-current-perturbation]').textContent=`${format(Math.abs(disturbance))} V`;
+      root.querySelector('[data-sidebar-output]').textContent = Number.isFinite(s.output)?`${format(s.output)} V`:'Sin dato del modelo';
+      root.querySelector('[data-sidebar-output]').classList.toggle('text-red-700',s.serviceAvailable===false);
+      root.querySelector('[data-sidebar-output]').classList.toggle('text-blue-700',s.serviceAvailable!==false);
+      root.querySelector('[data-output-panel]').classList.toggle('bg-red-50',s.serviceAvailable===false);
       root.querySelector('[data-live-time]').textContent=`${format(s.time)} s`;
       root.querySelector('[data-loop-type]').textContent=s.analysis.type===null?'Sin lazo':`Tipo ${s.analysis.type}`;
       const pause=root.querySelector('[data-pause-experiment]');
-      pause.disabled=!busy;
+      pause.disabled=s.failed||s.serviceAvailable===false;
       pause.textContent=paused?'Continuar':'Pausar';
       root.querySelectorAll('[data-trial-row]').forEach(renderTrial);
+      protectionInputs.forEach(input=>{input.disabled=s.serviceAvailable===false||s.failed;});
     });
     root.querySelectorAll('[data-trial-row]').forEach(row => {
       const apply = row.querySelector('[data-perturbation]');
+      const durationInput=row.querySelector('[data-duration-value]');
+      durationInput?.addEventListener('input',()=>{
+        if(durationInput.checkValidity()&&validDuration(row,durationInput.valueAsNumber))apply.dataset.duration=String(durationInput.valueAsNumber);
+        renderTrial(row);
+      });
+      durationInput?.addEventListener('change',()=>{durationInput.value=apply.dataset.duration;renderTrial(row);});
       row.querySelectorAll('[data-adjust-amplitude]').forEach(button => button.addEventListener('click', () => {
         const next = Number(apply.dataset.amplitude) + Number(button.dataset.adjustAmplitude);
         if (!canAdjustAmplitude(voltage(),Number(apply.dataset.amplitude),Number(button.dataset.adjustAmplitude))) return;
@@ -177,14 +232,14 @@ const seconds = value => new Intl.NumberFormat('es-AR', { maximumFractionDigits:
         announce(`${row.dataset.trialName}: duración preparada de ${seconds(next)} s. Usá Aplicar ${row.dataset.trialName}. Vista sin cálculo.`);
       }));
       apply.addEventListener('click', () => {
-        if (!valid(Number(apply.dataset.amplitude)) || !validDuration(row, Number(apply.dataset.duration)) || Number(apply.dataset.amplitude) === 0) return;
+        if (root.dataset.protectionValid==='false' || !valid(Number(apply.dataset.amplitude)) || !validDuration(row, Number(apply.dataset.duration)) || Number(apply.dataset.amplitude) === 0) return;
         root.dispatchEvent(new CustomEvent('controls:perturbation-request', { bubbles: true, detail: {
           shape: apply.dataset.perturbation,
           amplitude: Number(apply.dataset.amplitude),
           targetVoltage: Number(apply.dataset.targetVoltage),
           duration: Number(apply.dataset.duration),
         } }));
-        const duration = apply.dataset.perturbation === 'step' ? '' : `, ${seconds(Number(apply.dataset.duration))} s`;
+        const duration = `, ${seconds(Number(apply.dataset.duration))} s`;
         announce(`${apply.textContent} (${signed(Number(apply.dataset.amplitude))} V${duration}): solicitud recibida. Esta vista todavía no ejecuta el cálculo del modelo.`);
       });
       renderTrial(row);

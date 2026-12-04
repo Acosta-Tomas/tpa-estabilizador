@@ -33,9 +33,11 @@ document.querySelectorAll('[data-revised-experiment]').forEach(page=>{
     const rect=panel.getBoundingClientRect();
     if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)panel.close();
   });
-  page.addEventListener('controls:perturbation-request',()=>{
-    if(!desktop.matches&&panel.matches(':modal'))panel.close();
-  });
+  for(const event of ['controls:perturbation-request']){
+    page.addEventListener(event,()=>{
+      if(!desktop.matches&&panel.matches(':modal'))panel.close();
+    });
+  }
   desktop.addEventListener('change',synchronizeLayout);
   synchronizeLayout();
 });

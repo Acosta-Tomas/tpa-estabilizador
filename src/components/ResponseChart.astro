@@ -35,6 +35,13 @@ const { embedded = false, compact = false } = Astro.props;
       <g font-size="13" fill="#64748b" text-anchor="middle"><text data-ramp-start-label x="100" y="22">Inicio de rampa</text><text data-ramp-end-label x="500" y="22">Fin de rampa</text></g>
       <path data-chart-input d="" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round" />
       <path data-chart-output d="" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round" />
+      <g data-chart-thresholds style="display:none" stroke="#dc2626" stroke-opacity="0.4" stroke-dasharray="2 5">
+        <line data-chart-threshold="low" /><line data-chart-threshold="high" />
+      </g>
+      <g data-chart-cut style="display:none">
+        <line data-chart-cut-line stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3" />
+        <text data-chart-cut-label fill="#b91c1c" font-size="12">Corte</text>
+      </g>
       <circle data-chart-point cx="64" cy="140" r="4" fill="#2563eb" />
       <text x="20" y="24" fill="#64748b" font-size="14">V</text>
       <text data-chart-time-label x="934" y="291" text-anchor="end" fill="#64748b" font-size="14">Tiempo (s)</text>
@@ -43,7 +50,7 @@ const { embedded = false, compact = false } = Astro.props;
   <div class="flex flex-wrap items-start justify-between gap-2 px-4 pb-3 text-sm text-slate-500">
     <p><span class="mr-2 inline-block h-3 w-4 rounded-sm border border-blue-100 bg-blue-50 align-middle" aria-hidden="true"></span>Banda nominal de salida: 215,6–224,4 V</p>
     <dl class="flex flex-wrap gap-x-5 gap-y-2">
-      <div><dt class="inline">Mayor desvío: </dt><dd data-value="maxError" class="inline font-medium tabular-nums text-slate-900">0,00 V</dd></div>
+      <div><dt data-max-error-label class="inline">Mayor desvío: </dt><dd data-value="maxError" class="inline font-medium tabular-nums text-slate-900">0,00 V</dd></div>
       <div><dt class="inline">Fuera de banda: </dt><dd data-value="outsideTime" class="inline font-medium tabular-nums text-slate-900">0,00 s</dd></div>
     </dl>
   </div>

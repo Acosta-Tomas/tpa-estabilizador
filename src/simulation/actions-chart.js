@@ -1,5 +1,7 @@
 // Todas las curvas comparten tiempo y escala vertical. Se dibujan las mismas
 // señales calculadas por el modelo, no respuestas predeterminadas.
+import {seriesPath} from './chart-path.js';
+
 export function createActionsChart(svg) {
   const find = selector => svg.querySelector(selector);
   const grids = [...svg.querySelectorAll('[data-action-grid]')];
@@ -7,6 +9,7 @@ export function createActionsChart(svg) {
   const xLabels = [...svg.querySelectorAll('[data-action-x]')];
   const curves = [...svg.querySelectorAll('[data-action-curve]')];
   const format = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 2 });
+  const timeFormat = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 1 });
   const set = (node, attrs) => Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, String(value)));
   let latest;
 
@@ -17,11 +20,12 @@ export function createActionsChart(svg) {
     const width = svgWidth - left - right, height = svgHeight - top - bottom;
     set(svg, {viewBox: `0 0 ${svgWidth} ${svgHeight}`});
     let peak = 0.1;
-    for (const point of history) for (const key of ['p', 'i', 'd', 'raw']) peak = Math.max(peak, Math.abs(point[key]));
+    for (const point of history) for (const key of ['p', 'i', 'd', 'raw']) if(Number.isFinite(point[key]))peak = Math.max(peak, Math.abs(point[key]));
     // Escala simétrica y común: conserva el signo y permite comparar magnitudes.
     const magnitude = 10 ** Math.floor(Math.log10(peak));
     const extent = Math.ceil(peak * 1.1 / magnitude) * magnitude;
-    const x = time => left + time / experiment.totalTime * width;
+    const startTime=experiment.startTime??0;
+    const x = time => left + (time-startTime) / experiment.totalTime * width;
     const y = value => top + (extent - value) / (2 * extent) * height;
     grids.forEach((line, index) => {
       const value = -extent + index * extent / 2;
@@ -30,9 +34,9 @@ export function createActionsChart(svg) {
       yLabels[index].textContent = format.format(value);
     });
     xLabels.forEach((label, index) => {
-      const time = index * experiment.totalTime / 4;
+      const time = startTime+index * experiment.totalTime / 4;
       set(label, {x: x(time), y: top + height + 23});
-      label.textContent = format.format(time);
+      label.textContent = timeFormat.format(time);
     });
     set(find('[data-action-axes]'), {d: `M${left} ${top}V${top+height}H${left+width}`});
     set(find('[data-action-zero]'), {x1: left, x2: left + width, y1: y(0), y2: y(0)});
@@ -47,13 +51,14 @@ export function createActionsChart(svg) {
         const title=document.createElementNS('http://www.w3.org/2000/svg','title');
         title.textContent=`Impulso D y suma: área ${format.format(event.impulseArea)} unidades de mando·s. La altura no representa un pico finito.`;
         const label=document.createElementNS('http://www.w3.org/2000/svg','text');
-        set(label,{x:x(event.time)+4,y:top+14,fill:'#b45309','font-size':14});label.textContent='D';
+        const atRight=x(event.time)>left+width-18;
+        set(label,{x:x(event.time)+(atRight?-4:4),y:top+14,fill:'#b45309','font-size':14,'text-anchor':atRight?'end':'start'});label.textContent='D';
         group.append(title,line,label);impulses.append(group);
       }
     }
     curves.forEach(curve => {
       const key = curve.dataset.actionCurve;
-      set(curve, {d: history.map((point, index) => `${index ? 'L' : 'M'}${x(point.time).toFixed(2)},${y(point[key]).toFixed(2)}`).join(' ')});
+      set(curve, {d: seriesPath(history,key,x,y)});
       curve.style.opacity = key === 'raw' || experiment.settings[`k${key}`] > 0 ? '1' : '0.25';
     });
   }
