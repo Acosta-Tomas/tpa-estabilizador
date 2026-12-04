@@ -13,9 +13,9 @@ Aplicar la totalidad de los conceptos fundamentales de la Teoría de Control a u
 
 ## **1.3. Objetivos Generales** {#1.3.-objetivos-generales}
 
-* Seleccionar un sistema de control aplicado a una solución tecnológica (preferentemente, del área de Sistemas de la Información). Es importante destacar que el sistema elegido deberá existir en el mercado, siendo utilizado a modo de modelo de análisis.
-* Fundamentar el sistema propuesto utilizando, a modo de marco teórico, los conceptos, fundamentos, enfoques y estrategias de la Ingeniería de Control.
-* Aplicar diferentes técnicas o herramientas informáticas, en forma creativa, para realizar gráficos, modelos, cuadros comparativos, y, en general para expresar el análisis del problema y la solución propuesta.
+* Seleccionar un sistema de control aplicado a una solución tecnológica (preferentemente, del área de Sistemas de la Información). Es importante destacar que el sistema elegido deberá existir en el mercado, siendo utilizado a modo de modelo de análisis.<br>
+* Fundamentar el sistema propuesto utilizando, a modo de marco teórico, los conceptos, fundamentos, enfoques y estrategias de la Ingeniería de Control.<br>
+* Aplicar diferentes técnicas o herramientas informáticas, en forma creativa, para realizar gráficos, modelos, cuadros comparativos, y, en general para expresar el análisis del problema y la solución propuesta.<br>
 * Basar el desarrollo del trabajo en el análisis y criterio individual de los integrantes del equipo, de manera tal de elaborar una producción propia basada en los aspectos descriptivos, funcionales y prospectivos del sistema en cuestión.
 
 ## **1.4. Pautas** {#1.4.-pautas}
@@ -29,7 +29,7 @@ Para el caso de que el TP no sea aprobado y requiera de correcciones y/o mayor d
 
 Una vez aprobado el TP, y en caso de tener cumplimentadas la totalidad de las actividades obligatorias pautadas, el alumno estará en condiciones de firmar la materia.
 
-La entrega se realizará en formato de archivo PDF por cada alumno en el web campus del curso (en el sitio dedicado a tal efecto).
+La entrega se realizará en formato de archivo PDF por cada alumno en el web campus del curso (en el sitio dedicado a tal efecto).<br>
 
 En cada trabajo se incluirá en la carátula el listado de integrantes del grupo.<br>
 Pueden realizarse consultas durante el período de desarrollo.
@@ -38,21 +38,21 @@ Pueden realizarse consultas durante el período de desarrollo.
 
 El trabajo, desde el punto de vista formal, estará compuesto de las siguientes partes:
 
-* Carátula: incluye el título del tema, nombre y apellido de los integrantes del equipo de trabajo, la comisión, el nombre y apellido del profesor, la fecha de entrega.
-* Copia del presente documento.
-* Indice: contenido del documento elaborado por el equipo.
-* Introducción: se referirá al “segmento / mercado” en que se encuadra el trabajo (por ejemplo, “...el control del riego y la fertilización de una plantación...”).
-* Objetivos: cuales son los objetivos de control a ser alcanzados y cual es la solución que se plantea u ofrece.
-* Alcance: definir la estructura del sistema considerado, describiendo e identificando clara y explícitamente las diferentes funcionalidades correspondientes al mismo (por ejemplo: contexto; tipo de carga a considerar; puntos de interconexión con el mundo exterior; tipos de transductores; variables que se desea controlar, tipos de unidades y rangos de entradas y salidas, amplificador de error; señales de error y realimentación; elementos de medición, características y variables componentes de las transferencias presentes en el sistema ; características de la respuesta; perturbaciones externas e internas a considerar; características y tipo de error; caracterización de la estabilidad; ley de control y tipo de actuación utilizada; relación entre señales analógicas y discretas / digitales; carga/s asociadas al sistema).
+* Carátula: incluye el título del tema, nombre y apellido de los integrantes del equipo de trabajo, la comisión, el nombre y apellido del profesor, la fecha de entrega.<br>
+* Copia del presente documento.<br>
+* Indice: contenido del documento elaborado por el equipo.<br>
+* Introducción: se referirá al “segmento / mercado” en que se encuadra el trabajo (por ejemplo, “...el control del riego y la fertilización de una plantación...”).<br>
+* Objetivos: cuales son los objetivos de control a ser alcanzados y cual es la solución que se plantea u ofrece.<br>
+* Alcance: definir la estructura del sistema considerado, describiendo e identificando clara y explícitamente las diferentes funcionalidades correspondientes al mismo (por ejemplo: contexto; tipo de carga a considerar; puntos de interconexión con el mundo exterior; tipos de transductores; variables que se desea controlar, tipos de unidades y rangos de entradas y salidas, amplificador de error; señales de error y realimentación; elementos de medición, características y variables componentes de las transferencias presentes en el sistema ; características de la respuesta; perturbaciones externas e internas a considerar; características y tipo de error; caracterización de la estabilidad; ley de control y tipo de actuación utilizada; relación entre señales analógicas y discretas / digitales; carga/s asociadas al sistema).<br>
 
-  El trabajo deberá incluir un programa confeccionado en lenguaje de alto nível a elección, que permita simular y verificar en tiempo real la funcionalidad del sistema mediante la interrelación de las señales / variables del mismo.
+  El trabajo deberá incluir un programa confeccionado en lenguaje de alto nível a elección, que permita simular y verificar en tiempo real la funcionalidad del sistema mediante la interrelación de las señales / variables del mismo.<br>
 
-  IMPORTANTE: Tal lo explicitado en clase, no se solicita la descripción genérica del sistema controlado sino la identificación y descripción de su estructura.
+  IMPORTANTE: Tal lo explicitado en clase, no se solicita la descripción genérica del sistema controlado sino la identificación y descripción de su estructura.<br>
 
-  En definitiva, “encontrar” la totalidad de los contenidos y conceptos trabajados y estudiados desde el dominio de la teoría de control.
-* Descripción, desarrollo y fundamentación de la propuesta: debe ser clara, recomendándose técnicas de escritura conceptual y gráfica.
-* Conclusión: A modo de conclusión, establecer la necesidad y ventajas comparativas del sistema de control propuesto. Es importante incluir opiniones propias en cuanto a posibles mejoramientos, limitaciones analíticas, etc., que permitan establecer un cierto criterio ingenieril desde la perspectiva del equipo de trabajo.
-* Consideraciones especiales: si aplica, indicar.
+  En definitiva, “encontrar” la totalidad de los contenidos y conceptos trabajados y estudiados desde el dominio de la teoría de control.<br>
+* Descripción, desarrollo y fundamentación de la propuesta: debe ser clara, recomendándose técnicas de escritura conceptual y gráfica.<br>
+* Conclusión: A modo de conclusión, establecer la necesidad y ventajas comparativas del sistema de control propuesto. Es importante incluir opiniones propias en cuanto a posibles mejoramientos, limitaciones analíticas, etc., que permitan establecer un cierto criterio ingenieril desde la perspectiva del equipo de trabajo.<br>
+* Consideraciones especiales: si aplica, indicar.<br>
 * Bibliografía: citar libros, documentos de texto y fotográficos, folletos de dispositivos transductores, actuadores, sitios web y papers consultados.
 
 Drando. Omar Civale
@@ -67,9 +67,9 @@ Se utiliza la variante de 220–240 V CA. La [ficha técnica de Xerox](https://w
 
 # **3\. Objetivos** {#3.-objetivos}
 
-El objetivo de control es mantener la tensión eficaz de salida del estabilizador alrededor de 220 V para alimentar cuatro Xerox WorkCentre 7655 conectadas en paralelo. En los ensayos de perturbación de red, la consigna se mantiene en 220 V y las cuatro unidades permanecen conectadas en una condición de carga fija.
+El objetivo de control es mantener la tensión eficaz de salida del estabilizador alrededor de 220 V para alimentar cuatro Xerox WorkCentre 7655 conectadas en paralelo. En los ensayos de perturbación de red, la consigna se mantiene en 220 V y las cuatro unidades se representan como una carga fija mientras reciben alimentación.
 
-Se estudia cómo responde el sistema ante variaciones de la tensión de entrada dentro del rango de regulación del PYSEL. Para ello se identifican los bloques del lazo cerrado y se analizan sus funciones de transferencia, el error del comparador y las condiciones de estabilidad del modelo.
+Se estudia la respuesta del lazo ante variaciones de la tensión de entrada dentro del rango de regulación del PYSEL. Para ello se identifican los bloques del lazo cerrado y se analizan sus funciones de transferencia, el error del comparador y las condiciones de estabilidad del modelo. También se evalúa en qué condiciones la protección interrumpe el suministro ante una perturbación de red fuera de ese rango.
 
 # **4\. Alcance** {#4.-alcance}
 
@@ -83,7 +83,9 @@ La guía técnica de Fuji Electric3 se utiliza como referencia complementaria pa
 
 ## **4.2. Delimitación, entorno y carga** {#4.2.-delimitación,-entorno-y-carga}
 
-El sistema abarca los bornes de entrada y salida del estabilizador, la medición, el comparador, el PID, el accionamiento y la etapa electromagnética de regulación. La red, la instalación eléctrica y las cuatro Xerox WorkCentre 7655 forman parte del entorno.
+El estabilizador completo abarca los bornes de entrada y salida e incluye las funciones de regulación y protección. El lazo de regulación analizado comprende el comparador, el PID, el accionamiento, el servomotor, el autotransformador y la medición de tensión. La red, la instalación eléctrica y las cuatro Xerox WorkCentre 7655 forman parte del entorno.
+
+La protección que interrumpe la alimentación de la carga se representa como una función del estabilizador situada fuera del lazo de regulación. Su actuación constituye una falla del servicio a la carga, incluso si el equipo sigue operativo y el PID es estable.
 
 Se seleccionan cuatro WorkCentre 7655 de 220–240 V CA en paralelo. Para cada unidad, Xerox indica un intervalo de 198 a 264 V CA incluida la tolerancia, 50/60 Hz ±3 %, 10 A para 220/240 V y un máximo de 1,145 kVA durante impresión continua. En el modelo, las cuatro ramas reciben la misma tensión eficaz en la salida común del estabilizador.
 
@@ -93,14 +95,18 @@ Los 40 A que resultan de sumar los cuatro requisitos de alimentación equivalen 
 
 Al salir de suspensión, [Xerox indica](https://www.office.xerox.com/latest/W65SS-01U.pdf#page=18) menos de 28 s para que cada unidad quede lista para copiar y menos de 130 s para que quede lista para imprimir. Estos tiempos describen la recuperación operativa.
 
-El alcance termina en los bornes de salida del estabilizador. Los circuitos internos de las cuatro Xerox y la continuidad del suministro ante apagones quedan fuera del modelo.
+El alcance termina en los bornes de salida del estabilizador. Se considera el corte de alimentación en ese punto. El funcionamiento interno de las Xerox y la alimentación de respaldo frente a apagones quedan fuera del modelo.
+
+### **4.2.1. Calidad de servicio** {#4.2.1.-calidad-de-servicio}
+
+La calidad de servicio se evalúa en la salida común que alimenta las cuatro Xerox. Para evaluar la regulación se consideran el desvío máximo respecto de 220 V y el tiempo acumulado fuera de la banda de 215,6 a 224,4 V. Se considera incumplido el objetivo de regulación si la salida energizada permanece fuera de esa banda durante al menos 1,00 s sin volver a ella. Cuando actúa la protección, el corte se registra como una falla de continuidad del suministro.
 
 ## **4.3. Puntos de interconexión con el mundo exterior** {#4.3.-puntos-de-interconexión-con-el-mundo-exterior}
 
 Los principales puntos de interconexión son:
 
-1. La entrada de alimentación monofásica, cuya tensión puede variar por condiciones de la red.
-2. La salida regulada en corriente alterna, que alimenta las cuatro Xerox en paralelo.
+1. La entrada de alimentación monofásica, cuya tensión puede variar por condiciones de la red.<br>
+2. La salida regulada en corriente alterna, que alimenta las cuatro Xerox en paralelo mientras el suministro está habilitado.<br>
 3. La toma interna de medición, conectada a los bornes de salida para cerrar el lazo.
 
 Los bornes de entrada y salida son las interfaces eléctricas con el entorno. La medición toma una muestra de la tensión eficaz de salida y genera la señal que vuelve al comparador. La posición de la escobilla actúa sobre el proceso de regulación por una conexión mecánica.
@@ -113,11 +119,11 @@ La Figura 1 muestra el lazo de realimentación negativa del modelo adoptado. Sus
 
 *Figura 1\. Lazo de realimentación negativa del modelo adoptado.*
 
-* C(s) convierte el error E(s) en la orden U(s)
-* Ga(s) entrega la señal de accionamiento A(s)
-* Gm(s) la convierte en posición X(s)
-* Gpos(s) expresa el efecto de esa posición como una tensión equivalente Vc(s)
-* Gauto(s) transforma la suma de Vc(s) y D(s) en Y(s)
+* C(s) convierte el error E(s) en la orden U(s)<br>
+* Ga(s) entrega la señal de accionamiento A(s)<br>
+* Gm(s) la convierte en posición X(s)<br>
+* Gpos(s) expresa el efecto de esa posición como una tensión equivalente Vc(s)<br>
+* Gauto(s) transforma la suma de Vc(s) y D(s) en Y(s)<br>
 * H(s) representa la medición
 
 Con la red fija, G(s) reúne los bloques desde la orden de control hasta la salida.
@@ -147,13 +153,13 @@ Las hipótesis y las ecuaciones del lazo se desarrollan en la sección 4.7.
 
 | Perturbación | Descripción |
 | ----- | ----- |
-| Variación de la red D(s) | Desviación de la tensión de entrada respecto de 220 V. Por ejemplo, una caída de 220 a 190 V equivale a una desviación de −30 V en el tiempo. La desviación en el tiempo se representa con d₁(t) y su transformada de Laplace con D(s). |
+| Perturbación de red | Excursión transitoria de la tensión eficaz de entrada fuera del rango normal de regulación (160–230 V). Según el criterio adoptado, esa excursión es admisible mientras dure menos que el plazo de corte definido en 5.4. La desviación respecto de 220 V se representa por d₁(t) en el tiempo y por D(s) en Laplace. |
 
 ### **4.4.3. Componentes funcionales** {#4.4.3.-componentes-funcionales}
 
-* **Controlador**: determina la acción correctiva necesaria a partir del error.
-* **Actuación**: convierte las órdenes del controlador en movimiento mecánico.
-* **Proceso de regulación**: modifica la tensión eléctrica mediante el autotransformador.
+* **Controlador**: determina la acción correctiva necesaria a partir del error.<br>
+* **Actuación**: convierte las órdenes del controlador en movimiento mecánico.<br>
+* **Proceso de regulación**: modifica la tensión eléctrica mediante el autotransformador.<br>
 * **Sistema de medición**: observa la variable controlada y proporciona la señal de realimentación.
 
 ## **4.5. Variables y señales del sistema** {#4.5.-variables-y-señales-del-sistema}
@@ -177,10 +183,12 @@ La solidaridad entre magnitudes aparece en el efecto de la posición de la escob
 
 Según la documentación comercial consultada, el estabilizador monofásico de 11 kVA presenta las siguientes características:
 
-* Tensión nominal de salida: 220 V.
-* Rango de tensión de entrada: 160 a 230 V.
-* Regulación de salida declarada: ±2 %.
+* Tensión nominal de salida: 220 V.<br>
+* Rango de tensión de entrada: 160 a 230 V.<br>
+* Regulación de salida declarada: ±2 %.<br>
 * Potencia aparente nominal: 11 kVA.
+
+La máxima tensión eficaz de entrada para la que PYSEL declara regulación es de 230 V. La tensión máxima de alimentación especificada para cada Xerox WorkCentre 7655 es de 264 V CA eficaces. Ese límite aplica a la salida común porque las cuatro unidades están conectadas en paralelo.
 
 El margen del 2 % equivale a una diferencia de 4,4 V respecto de la referencia. Por lo tanto, el intervalo de salida correspondiente a la regulación declarada es:
 
@@ -190,6 +198,8 @@ $$
 
 La banda de regulación queda dentro del intervalo de 198–264 V admitido por cada Xerox. Las desviaciones durante un transitorio dependen de la dinámica del lazo y de la perturbación aplicada.
 
+El estabilizador PYSEL tiene un rango de temperatura de funcionamiento de −20 a \+50 °C a plena carga. La ficha técnica detallada de las Xerox WorkCentre 7655 indica un rango ambiente de 10 a 28 °C. Si todos los equipos comparten el mismo ambiente, el intervalo de funcionamiento del conjunto es de 10 a 28 °C. Para el análisis se adopta una temperatura ambiente de referencia de 23 °C.
+
 Se define la perturbación de red como la diferencia entre la tensión eficaz de entrada y su valor nominal. Su transformada de Laplace se identifica con D(s).
 
 $$
@@ -197,8 +207,6 @@ d_1(t)=V_{\mathrm{in}}(t)-220\,\mathrm{V},\qquad D(s)=\mathcal{L}\{d_1(t)\}
 $$
 
 Una caída de 220 a 190 V equivale a d₁(t) \= −30 V después del cambio. Los 190 V están dentro del rango de entrada del estabilizador. Si llegaran a la salida, quedarían por debajo del mínimo admitido por las Xerox.
-
-La ficha del PYSEL no especifica las escalas de las señales internas ni los límites de desplazamiento de la escobilla. Los parámetros internos que se utilicen en la simulación se documentarán como hipótesis.
 
 ### **4.5.3. Señales de error y realimentación** {#4.5.3.-señales-de-error-y-realimentación}
 
@@ -230,7 +238,7 @@ La etapa de accionamiento adapta la orden u(t) del controlador para obtener la s
 
 ### **4.7.1. Modelo adoptado y alcance** {#4.7.1.-modelo-adoptado-y-alcance}
 
-Se estudian pequeñas variaciones alrededor del punto de operación nominal, con carga fija y condiciones iniciales nulas para las desviaciones. La posición de la escobilla selecciona una toma del bobinado. La relación de espiras determina la relación ideal de tensiones.
+Se estudian pequeñas variaciones alrededor del punto de operación nominal, con suministro habilitado, carga fija y condiciones iniciales nulas para las desviaciones. La posición de la escobilla selecciona una toma del bobinado. La relación de espiras determina la relación ideal de tensiones.
 
 Para analizar el lazo, el modelo del autotransformador combina una conversión de posición a tensión equivalente, un sumador y un proceso eléctrico posterior. Esta estructura es una hipótesis del TP. En Laplace, R(s) e Y(s) representan las desviaciones de la consigna r(t) y de la tensión eficaz de salida Vout(t) respecto de 220 V. D(s) es la perturbación de red definida en 4.5.2.
 
@@ -290,7 +298,7 @@ $$
 
 ### **4.7.5. Salida por superposición** {#4.7.5.-salida-por-superposición}
 
-La linealidad permite sumar las respuestas calculadas con una entrada activa por vez. Los recorridos de entrada dan numeradores distintos y el lazo de realimentación da un denominador común.
+Los recorridos de entrada dan numeradores distintos y el lazo de realimentación da un denominador común.
 
 $$
 Y(s)=T_R(s)R(s)+T_{\mathrm{in}}(s)D(s)
@@ -412,7 +420,7 @@ $$
 e_{\mathrm{ss}}=\lim_{t\to\infty}e(t)=\lim_{s\to0}sE(s)
 $$
 
-Se requiere un lazo cerrado estable según 4.10 y que los polos de sE(s) estén en el semiplano izquierdo estricto. El cálculo corresponde al modelo lineal ideal sin saturación ni límites de recorrido activos. Con la integral activa, PLC(0) \= KKhKi es distinto de cero.
+Se requiere un lazo cerrado estable según 4.10 y que los polos de sE(s) estén en el semiplano izquierdo estricto. El cálculo corresponde al modelo lineal ideal con el suministro habilitado y sin saturación ni límites de recorrido activos. Con la integral activa, PLC(0) \= KKhKi es distinto de cero.
 
 ### **4.8.4. Escalón de referencia** {#4.8.4.-escalón-de-referencia}
 
@@ -428,7 +436,7 @@ $$
 
 ### **4.8.5. Escalón de red** {#4.8.5.-escalón-de-red}
 
-Con la consigna fija, la red cambia y permanece en el nuevo nivel. Una caída de 220 a 190 V representa un escalón de amplitud d₀ \= −30 V.
+Una caída de 220 a 190 V representa un escalón de amplitud d₀ \= −30 V.
 
 $$
 R(s)=0,\qquad D(s)=\frac{d_0}{s}
@@ -452,7 +460,7 @@ $$
 
 ### **4.8.7. Pulso finito de red** {#4.8.7.-pulso-finito-de-red}
 
-La red pasa de 220 a 230 V, se mantiene allí durante un tiempo T \> 0 y vuelve a 220 V. Por superposición, se suma la respuesta al escalón de \+10 V y la respuesta al escalón opuesto, retrasada un tiempo T. El controlador y la escobilla conservan su estado al terminar el pulso.
+La red pasa de 220 a 230 V, se mantiene allí durante un tiempo T \> 0 y vuelve a 220 V. Por superposición, se suma la respuesta al escalón de \+10 V y la respuesta al escalón opuesto, retrasada un tiempo T.
 
 ![Figura 5. Tensión de red aplicada en el ensayo de pulso.](/tpa-estabilizador/figuras/figura-5.png)
 
@@ -480,8 +488,6 @@ Con la medición ideal calibrada, este resultado también se aplica al error de 
 
 La conexión de equipos de alto consumo aguas arriba del estabilizador puede provocar una caída de tensión en su entrada. Esa variación ingresa al modelo por D(s). Los tres perfiles de prueba de 4.8 representan una caída persistente, una variación gradual y una excursión temporal.
 
-En los tres casos la escobilla necesita tiempo para corregir la salida. La evaluación temporal de 5.3 considera la desviación durante la perturbación y la recuperación posterior.
-
 ## **4.10. Estabilidad del modelo** {#4.10.-estabilidad-del-modelo}
 
 La estabilidad del modelo con el PID paralelo ideal y la medición proporcional se determina con el polinomio PLC(s) de 4.7.8. Para el cúbico, el criterio de Routh–Hurwitz exige coeficientes positivos y que el producto de los coeficientes de s² y s sea mayor que el producto de los coeficientes de s³ y del término independiente.
@@ -498,7 +504,22 @@ Estas condiciones se aplican al modelo lineal con acción integral activa. Si se
 
 ## **4.11. Medición, actuación y alcance del modelo** {#4.11.-medición,-actuación-y-alcance-del-modelo}
 
-El modelo trabaja en tiempo continuo y representa la medición, el comparador y el accionamiento por sus funciones. La ficha del PYSEL no especifica cómo se combinan los circuitos analógicos y digitales, ni identifica una ganancia independiente de amplificación del error. La simulación aproxima la evolución continua mediante pasos de integración.
+La ficha del PYSEL no especifica cómo se combinan los circuitos analógicos y digitales, ni identifica una ganancia independiente de amplificación del error. La simulación aproxima la evolución continua mediante pasos de integración.
+
+## **4.12. Supervisión IoT y suprasistema** {#4.12.-supervisión-iot-y-suprasistema}
+
+El estabilizador podría ampliarse con una función de supervisión mediante Internet de las cosas (IoT). La propuesta se organiza en las cuatro capas del [modelo de referencia de la Unión Internacional de Telecomunicaciones (UIT)](https://www.itu.int/rec/T-REC-Y.4000/en).
+
+| Capa | Aplicación propuesta al estabilizador |
+| :---- | :---- |
+| Dispositivos | Medir la tensión de entrada y de salida, la corriente y la temperatura. |
+| Red | Transmitir las mediciones mediante Ethernet o Wi-Fi. |
+| Soporte de servicios y aplicaciones | Procesar las mediciones, guardar datos históricos y registrar eventos. |
+| Aplicación | Mostrar el estado del sistema, los indicadores de calidad de servicio y las alertas en un panel. |
+
+La UIT contempla la gestión y la seguridad como capacidades transversales a las cuatro capas.
+
+El controlador PID y las protecciones seguirían funcionando localmente. La ampliación IoT permitiría supervisar el estado del sistema y registrar eventos. El estabilizador, las cuatro impresoras y la plataforma de monitoreo formarían parte de un suprasistema de supervisión energética de la oficina.
 
 # **5\. Descripción, desarrollo y fundamentación de la propuesta** {#5.-descripción,-desarrollo-y-fundamentación-de-la-propuesta}
 
@@ -508,7 +529,7 @@ La simulación oficial se abre en el [sitio del TP](https://acosta-tomas.github.
 
 Activar o desactivar P, I o D reinicia el ensayo. Se eligen el perfil y la variación de tensión. En la rampa y el pulso también se indica la duración. El botón «Aplicar» inicia la perturbación.
 
-El escalón mantiene el nuevo nivel, la rampa llega gradualmente a ese nivel y lo mantiene, y el pulso vuelve al nivel previo. La pausa conserva los estados. Se habilita otra prueba cuando termina el perfil y se cumple el criterio de establecimiento.
+La pausa conserva los estados. Se habilita otra prueba cuando termina el perfil y se cumple el criterio de establecimiento.
 
 ## **5.2. Modelo y valores** {#5.2.-modelo-y-valores}
 
@@ -532,10 +553,22 @@ Con la acción integral activa, el modelo es tipo 2\. P y PD son de tipo 1, y D 
 
 Las curvas muestran la tensión de red y la de salida para observar el desvío respecto de 220 V y la recuperación. P responde al error actual, I al acumulado y D a su rapidez de cambio. Con la derivada ideal, los saltos de red generan impulsos. Las marcas D indican cuándo ocurren y su altura es una referencia gráfica.
 
-El error al finalizar corresponde a la última muestra de la corrida. El error estacionario teórico se obtiene del análisis en régimen permanente.
+## **5.4. Protección y criterio de falla de servicio** {#5.4.-protección-y-criterio-de-falla-de-servicio}
 
-La red se puede variar entre 160 y 230 V. La duración admitida es de 1–10 s para la rampa y de 0,5–3 s para el pulso. Las duraciones y el criterio de establecimiento son elecciones didácticas. El mando se expresa en una escala relativa y el modelo supone mando y recorrido sin saturación.<br>
-Con estas ganancias, I sola e I+D son inestables. El programa permite ejecutar estas configuraciones y finaliza el ensayo al completar el intervalo de observación.
+Para la ampliación académica se adoptan de un dispositivo similar los siguientes criterios de corte, según la tensión eficaz de entrada.
+
+| Tensión eficaz de entrada | Tiempo continuo que provoca el corte |
+| :---- | :---- |
+| Menos de 160 V | 3 s |
+| Más de 230 V | 0,5 s |
+
+En 160 V y 230 V el conteo permanece en cero. Si la tensión regresa al intervalo de regulación antes de alcanzar el plazo, el temporizador se reinicia. En una rampa se cuenta desde el cruce del umbral correspondiente. Los plazos de corte son supuestos didácticos que se aplican a la tensión de entrada. El criterio de 1,00 s de 4.2.1 evalúa la regulación de la salida energizada.
+
+Cuando actúa la protección, el simulador representa la desconexión con 0 V en la carga, detiene el cálculo del PID e indica la causa del corte. Reiniciar inicia un nuevo ensayo. El modelo deja fuera la reconexión automática del equipo.
+
+Para esta ampliación, el escalón de duración limitada es un cambio brusco de 1 a 10 s con retorno al nivel anterior. La rampa tiene un tiempo de transición de 1 a 10 s y mantiene el nivel alcanzado. El pulso vuelve al nivel anterior y dura hasta 1 s. Con una duración de 0 s, el pulso no se aplica. El escalón limitado y el pulso tienen la misma forma rectangular y se distinguen por su escala temporal.
+
+Según la regla de disparo, a 150 V durante 2 s se mantiene la alimentación y a 150 V durante 4 s se corta a los 3 s. A 250 V durante 0,2 s se mantiene la alimentación y a 250 V durante 1 s se corta a los 0,5 s. Los tiempos de corte se miden desde que la entrada sale del rango.
 
 # **6\. Conclusión** {#6.-conclusión}
 
@@ -543,13 +576,11 @@ Al realizar este trabajo, pudimos entender cómo la realimentación permite corr
 
 El modelo nos sirvió para relacionar la teoría de control con el funcionamiento del estabilizador y reconocer qué aspectos dependen de las hipótesis adoptadas.
 
-Para el caso de las cuatro Xerox WorkCentre 7655, la regulación de tensión resulta pertinente frente a variaciones de red que pueden apartar la alimentación de las condiciones previstas para los equipos. La elección del estabilizador requiere considerar su capacidad de carga, el rango de entrada y la tensión entregada, junto con su comportamiento durante las correcciones. El margen de potencia nominal debe complementarse con la verificación de las condiciones de arranque del conjunto.
+Una de las principales limitaciones del trabajo fue la escasa documentación sobre la dinámica interna del estabilizador. Esto dificulta la elaboración del diagrama de bloques y el planteo de las ecuaciones del lazo. Con la información disponible quedaron sin determinar los coeficientes de las funciones de transferencia de cada etapa del equipo real, necesarios para analizar su respuesta con mayor detalle.
 
-El análisis permitió distinguir entre alcanzar el valor deseado y mantener una respuesta aceptable durante el transitorio. Un error estacionario nulo puede coexistir con oscilaciones y desvíos momentáneos relevantes para la carga. En el modelo adoptado, la integración asociada al movimiento del actuador permitió que el control proporcional compensara una perturbación constante. Esto muestra que el error depende de la estructura completa del lazo, además de las acciones del controlador.
+El análisis permitió distinguir entre alcanzar el valor deseado y mantener una respuesta aceptable durante el transitorio. Un error estacionario nulo puede coexistir con oscilaciones y desvíos momentáneos relevantes para la carga. En el modelo adoptado, la integración asociada al movimiento del actuador permitió que el control proporcional compensará una perturbación constante. Esto muestra que el error depende de la estructura completa del lazo, además de las acciones del controlador.
 
-Las pruebas respaldaron esa diferencia: ante la caída de red de 220 a 190 V, agregar D al control P redujo las oscilaciones y el tiempo de recuperación de aproximadamente 3,42 a 1,71 s, según el criterio del simulador. Con PID completo, ese tiempo fue de 3,02 s. Por eso, incorporar más acciones requiere evaluar su sintonización y el resultado buscado; la combinación más completa no fue automáticamente la más rápida.
-
-Estas conclusiones corresponden al modelo académico y a los parámetros adoptados. Para trasladarlas al equipo comercial sería necesario identificar su dinámica mediante mediciones y verificar sus límites de actuación y sobrecarga. El trabajo deja así una base para explicar la regulación y evaluar su desempeño, con un alcance definido por las hipótesis utilizadas.
+Estas conclusiones corresponden al modelo académico y a los parámetros adoptados. Para trasladarlas al equipo comercial sería necesario identificar su dinámica mediante mediciones y verificar sus límites de actuación y sobrecarga. Para evaluar la continuidad del suministro también deben confirmarse los umbrales y los tiempos de actuación de la protección. El trabajo deja así una base para explicar la regulación y evaluar su desempeño, con un alcance definido por las hipótesis utilizadas.
 
 # **7\. Bibliografía** {#7.-bibliografía}
 
@@ -564,14 +595,15 @@ Se descartaron aportes incoherentes, como propuestas excedidas respecto al nivel
 En adición, utilizamos las siguientes fuentes de información:
 
 1. PYSEL. «Estabilizadores de línea: Modelo EK – Serie A». Ficha técnica de estabilizadores de 11 a 33 kVA.<br>
-   [https\://www\.pysel.com.ar/informes/info\_monofasicos\_esp/estabilizador%2011kva.pdf](https://www.pysel.com.ar/informes/info_monofasicos_esp/estabilizador%2011kva.pdf)
+   [https\://www\.pysel.com.ar/informes/info\_monofasicos\_esp/estabilizador%2011kva.pdf](https://www.pysel.com.ar/informes/info_monofasicos_esp/estabilizador%2011kva.pdf)<br>
 2. PYSEL. «Información de estabilizadores». Catálogo comercial de estabilizadores monofásicos y trifásicos.<br>
-   [https\://www\.pysel.com.ar/informes/info\_insumos/info\_estabilizadores.htm](https://www.pysel.com.ar/informes/info_insumos/info_estabilizadores.htm)
+   [https\://www\.pysel.com.ar/informes/info\_insumos/info\_estabilizadores.htm](https://www.pysel.com.ar/informes/info_insumos/info_estabilizadores.htm)<br>
 3. Fuji Electric India. «Servo Controlled Voltage Stabilizer». Guía técnica de funcionamiento y componentes.<br>
-   [https\://www\.india.fujielectric.com/resources/technical-guide/servo-stabilizer](https://www.india.fujielectric.com/resources/technical-guide/servo-stabilizer)
-4. Fusario, R.; Risk, M.; Crotti, P.; Bursztyn, A.; Civale, O. Teoría de Control para Informáticos. CEIT, UTN.BA, 2022\.
-5. Bolton, W. Ingeniería de Control. 2.ª edición. Alfaomega.
-6. Xerox Corporation. «[WorkCentre 7655/7665/7675. Detailed Specifications](https://www.office.xerox.com/latest/W65SS-01U.pdf#page=17)». 2009, pp. 17–18.
-7. Enertik Argentina. «[FAQ – Estabilizadores de tensión](https://enertik.com/ar/faq/estabilizadores-de-tension/)».
-8. U.S. Department of Energy. «[DOE Fundamentals Handbook: Electrical Science, volumen 4](https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL4.pdf)». DOE-HDBK-1011/4-92, p. 5\.
-9. Staco Energy Products. «[Variable Transformers: Product Design & Engineering Data](https://variac.com/staco/PDFCutSheets/VT%20designengine.pdf)».
+   [https\://www\.india.fujielectric.com/resources/technical-guide/servo-stabilizer](https://www.india.fujielectric.com/resources/technical-guide/servo-stabilizer)<br>
+4. Fusario, R.; Risk, M.; Crotti, P.; Bursztyn, A.; Civale, O. Teoría de Control para Informáticos. CEIT, UTN.BA, 2022\.<br>
+5. Bolton, W. Ingeniería de Control. 2.ª edición. Alfaomega.<br>
+6. Xerox Corporation. «[WorkCentre 7655/7665/7675. Detailed Specifications](https://www.office.xerox.com/latest/W65SS-01U.pdf#page=17)». 2009, pp. 17–18.<br>
+7. Enertik Argentina. «[FAQ – Estabilizadores de tensión](https://enertik.com/ar/faq/estabilizadores-de-tension/)».<br>
+8. U.S. Department of Energy. «[DOE Fundamentals Handbook: Electrical Science, volumen 4](https://www.energy.gov/sites/default/files/2026-04/DOE-HDBK-1011-92_VOL4.pdf)». DOE-HDBK-1011/4-92, p. 5\.<br>
+9. Staco Energy Products. «[Variable Transformers: Product Design & Engineering Data](https://variac.com/staco/PDFCutSheets/VT%20designengine.pdf)».<br>
+10. Sollatek. «[SVS Single Phase Instruction Manual](https://www.sollatek.com/wp-content/uploads/2024/06/SVS20-to-75-Single-Phase-User-Manual-74131704-June-2024-v2.pdf#page=3)». Junio de 2024, sección 2, p. 3\.
